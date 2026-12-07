@@ -52,7 +52,7 @@ docs/index.html ─ content.js … v9-app.js ─ ders-alistirma.js ─ v10-alist
 | Seçim | Neden | Elenen alternatif |
 |---|---|---|
 | Düz HTML/CSS/JS | Derleme yok, Pages'te doğrudan çalışır | React/Vite: 120 statik ders için gereksiz katman |
-| Cevaplar önceden hesaplanır, tarayıcıda Python yok | 360 görev için Pyodide (~10 MB) yüklemek ilk açılışı yavaşlatır; görev cevabı sabit | Tarayıcıda Pyodide: Kesit Python'da var, burada değer/maliyet düşük |
+| Cevaplar önceden hesaplanır, tarayıcıda Python yok | 363 görev için Pyodide (~10 MB) yüklemek ilk açılışı yavaşlatır; görev cevabı sabit | Tarayıcıda Pyodide: Kesit Python'da var, burada değer/maliyet düşük |
 | openpyxl ile Excel, formül İngilizce yazılır | Excel formülü dosyada her zaman İngilizce saklanır, Türkçe Excel `EĞER/MUTLAK` olarak gösterir | Formülü Türkçe yazmak: dosya bozulur |
 | Excel kitabı **modül başına** | Her ders için kitap 120 dosya × veri sayfaları = çok büyük; modül 4 dersi bir arada verir | Tek dev kitap: 1 milyon satır sınırına ve 100+ MB'a yaklaşır |
 | `bk_gunluk.csv` türetildi | 9 MB'lık yolculuk tablosu yerine günlük özet (92 satır) zaman serisi derslerine yeter | Ham yolculuk tablosu: veri paketi 10 kat büyürdü |
