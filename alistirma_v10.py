@@ -168,6 +168,9 @@ G('s26', 'Kart ve nakit ödemeli teslimlerin süre ortalaması farkı (kart − 
 G('s27', 'Tek yönlü ANOVA: üç ödeme yöntemine göre teslim süresi; F istatistiği (3 basamak)', 'cevap = stats.f_oneway(*[g.sure for _, g in teslim.groupby("payment")]).statistic', 3)
 G('s27', 'Aynı ANOVA\'nın p değeri (4 basamak)', 'cevap = stats.f_oneway(*[g.sure for _, g in teslim.groupby("payment")]).pvalue', 4)
 G('s27', 'Rötar nedenlerine göre rötar dakikası ANOVA F istatistiği (3 basamak)', 'cevap = stats.f_oneway(*[g.minutes for _, g in delays.groupby("reason")]).statistic', 3)
+G('s27', 'Aynı rötar verisinde yayılımlar eşit mi? Levene testinin p değeri (4 basamak; scipy varsayılanı, medyan merkezli). Küçükse Tukey yerine Games–Howell düşün.', 'cevap = stats.levene(*[g.minutes for _, g in delays.groupby("reason")]).pvalue', 4, 'stats.levene(*gruplar).pvalue; 0,05\'ten küçükse eşit varyans varsayımı zayıf')
+G('s27', 'Games–Howell (statsmodels 0.15+): <b>hava</b> ile <b>hava_trafik</b> çiftinin düzeltilmiş p değeri (4 basamak). Aynı çift Tukey HSD\'de 0,0376 çıkıyor; fark neden?', 'from statsmodels.stats.multicomp import pairwise_tukeyhsd\nr = pairwise_tukeyhsd(delays.minutes, delays.reason, use_var="unequal")\nt = pd.DataFrame(r.summary().data[1:], columns=r.summary().data[0])\ncevap = t[(t.group1 == "hava") & (t.group2 == "hava_trafik")]["p-adj"].iloc[0]', 4, 'pairwise_tukeyhsd(..., use_var="unequal") Games–Howell verir; varsayılan use_var="equal" Tukey HSD\'dir. Eski statsmodels\'te bu parametre yoktur.', 0.0002)
+G('s27', 'Games–Howell: <b>teknik</b> − <b>hava</b> farkının %95 eşzamanlı aralığının <b>üst</b> sınırı (dakika, 2 basamak). Sıfırın altındaysa teknik nedenli rötarlar hava nedenlilerden kısadır.', 'from statsmodels.stats.multicomp import pairwise_tukeyhsd\nr = pairwise_tukeyhsd(delays.minutes, delays.reason, use_var="unequal")\nt = pd.DataFrame(r.summary().data[1:], columns=r.summary().data[0])\ncevap = t[(t.group1 == "hava") & (t.group2 == "teknik")]["upper"].iloc[0]', 2, 'Tabloda meandiff ikinci grup eksi birinci gruptur (teknik − hava); upper sütununa bak.', 0.02)
 G('s28', 'Ki-kare bağımsızlık: ödeme yöntemi × durum (teslim/iptal/iade) tablosunun ki-kare istatistiği (3 basamak)', 'cevap = stats.chi2_contingency(pd.crosstab(lk.payment, lk.status)).statistic', 3)
 G('s28', 'Aynı testin serbestlik derecesi', 'cevap = stats.chi2_contingency(pd.crosstab(lk.payment, lk.status)).dof', 0)
 G('s28', 'Bilet sınıfı × durum (flown/cancelled/no_show) ki-kare p değeri (4 basamak)', 'cevap = stats.chi2_contingency(pd.crosstab(bookings.fare_class, bookings.status)).pvalue', 4)
@@ -555,7 +558,7 @@ for k in sorted(ders, key=lambda x: int(x[1:])):
     s_nb = json.dumps(nb, ensure_ascii=False, indent=1) + '\n'; s_py = ''.join(py)
     open(os.path.join(DEF, k + '.ipynb'), 'w', encoding='utf-8').write(s_nb); open(os.path.join(DEF, k + '.py'), 'w', encoding='utf-8').write(s_py)
     defter_zip += [(k + '.ipynb', s_nb.encode('utf-8')), (k + '.py', s_py.encode('utf-8'))]
-req = 'numpy\npandas\nscipy\nstatsmodels\nscikit-learn\n'
+req = 'numpy\npandas\nscipy\nstatsmodels>=0.15\nscikit-learn\n'
 zip_yaz(os.path.join(DEF, 'kesit-defterler.zip'), [('kesit-defterler/' + a, v) for a, v in defter_zip] + [('kesit-defterler/requirements.txt', req.encode()), ('kesit-defterler/BENIOKU.txt', ('Kesit İstatistik ders defterleri: her ders için .ipynb ve .py.\npython -m pip install -r requirements.txt\nkesit-veri.zip dosyasını bu klasöre aç (kesit/ klasörü oluşur), sonra defteri Jupyter ya da VS Code ile aç.\n').encode('utf-8'))] + [('kesit-defterler/kesit/' + f, open(os.path.join(VERI, f), 'rb').read()) for f in csvler])
 
 # ---------------------------------------------------------------- Excel kitapları (modül başına)
