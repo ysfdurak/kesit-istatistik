@@ -6,7 +6,7 @@ Her sürümde ya da doğrulamada güncellenir; `tools/durum-kontrol.mjs` CI'da t
 | Alan | Değer |
 |---|---|
 | **Sürüm** | sürüm numarası yok, yayın tarihleri sürüm notlarında / commit geçmişinde |
-| **Son doğrulama** | 2026-12-01 · GitHub proje denetim kaydı (GH-001…038) gözden geçirmesi, CI yeşil |
+| **Son doğrulama** | 2026-12-08 · uygulama CSP'sinde satır içi betik 'unsafe-inline' yerine SHA-256 özetiyle izinli (tools/csp-ozet.mjs, CI denetler); 12 ekran tarayıcıda konsol hatasız · önceki: 2026-12-01 · GitHub proje denetim kaydı (GH-001…038) gözden geçirmesi, CI yeşil |
 | **Test** | `verify.cjs`, `verify-engine.cjs`, `verify-vaka.cjs` |
 | **Demo** | https://ysfdurak.github.io/kesit-istatistik/ |
 | **Yayın** | GitHub Pages |
