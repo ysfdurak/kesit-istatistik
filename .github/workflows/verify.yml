@@ -34,6 +34,8 @@ jobs:
       - name: Validate JavaScript syntax
         run: |
           find docs -maxdepth 1 -name '*.js' -print0 | xargs -0 -n1 node --check
+      - name: CSP satır içi betik özetleri güncel
+        run: node tools/csp-ozet.mjs docs/index.html
       - name: Validate curriculum and examples
         run: node verify.cjs
       - name: Validate exercise calculations
