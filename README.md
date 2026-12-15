@@ -37,7 +37,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 Sonra [127.0.0.1:8000](http://127.0.0.1:8000/) adresini aç. Windows'ta `py -m http.server ...`.
 
 ## Kaynak, üretim ve denetim
-- Yayınlanan uygulama `docs/` klasöründedir. GitHub Pages `main` dalının kökünden yayınlar; kökteki `index.html` adresteki `#…` bölümünü koruyarak `docs/`'a yönlendirir (ör. `/istatistik/#path/analist`). Ayarlar → Pages'te kaynak `/docs` seçilirse yönlendirmeye gerek kalmaz; ikisi de çalışır.
+- Yayınlanan uygulama `docs/` klasöründedir. Cloudflare Workers `main` dalından yayınlar (`wrangler.jsonc`); kökteki `index.html` adresteki `#…` bölümünü koruyarak `docs/`'a yönlendirir (ör. `/istatistik/#path/analist`). GitHub Pages eski adresten yönlendirme için açık kalır.
 - Kök dizindeki Python betikleri içerik ve referans üretir. Yapı, dosyaların görevi ve yeniden üretim sırası: **[NASIL.md](NASIL.md)**. Eğitim amaçlı ayrıntılı proje rehberi (kararlar, kod turu, mülakat soruları): **[PROJE_REHBERI.md](PROJE_REHBERI.md)**.
 - Denetim: `node verify.cjs`, `node verify-engine.cjs`, `node verify-visual.cjs`, `node verify-quality.cjs`, `node verify-v9.cjs`. GitHub Actions her değişiklikte hepsini çalıştırır.
 - [Sürüm notları](research/surum-notlari.md) · [V9 değerlendirme raporu](research/degerlendirme-v9.md)

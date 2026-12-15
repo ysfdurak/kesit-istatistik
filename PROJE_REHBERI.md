@@ -13,7 +13,7 @@
 | Canlı | https://kesit.ysfdurak.com/istatistik/ (uygulama `docs/` altında) |
 | Depo | `ysfdurak/kesit-istatistik` (tek dal `main`; kaynak ve yayın aynı yerde) |
 | Durum | V9 + V10 (Kasım 2026). Gerçek öğrenci pilotu yapılmadı |
-| Sunucu | Yok. GitHub Pages; ilerleme tarayıcıda (`localStorage`) |
+| Sunucu | Yok. Cloudflare Workers üzerinde statik yayın (eski adres GitHub Pages'ten yönlenir); ilerleme tarayıcıda (`localStorage`) |
 
 ## 2. Sorun ve kararlar (mülakatın asıl konusu)
 
