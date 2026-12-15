@@ -529,7 +529,7 @@ def zip_yaz(yol, dosyalar):
             zi = zipfile.ZipInfo(ad, date_time=(2026, 1, 1, 0, 0, 0)); zi.compress_type = zipfile.ZIP_DEFLATED; zi.external_attr = 0o644 << 16
             z.writestr(zi, veri, compresslevel=9)
 csvler = sorted(f for f in os.listdir(VERI) if f.endswith('.csv'))
-BENIOKU = 'Kesit İstatistik · ders alıştırmaları veri paketi\n\nBu klasördeki CSV dosyaları Kesit uygulamalarının ortak kurgusal veri setlerinden alınmıştır (Anadolu Market, Kanat Havayolları, Lezzet Kurye, Pusula İK, Ilgaz Bank, Pedal İzmir).\nbk_gunluk.csv türetilmiştir: Pedal İzmir yolculuklarının günlük sayısı ve ortalama mesafesi, aynı günün ortalama sıcaklığı ve toplam yağışı.\nDefterler ve Excel kitapları bu klasörü "kesit/" adıyla bekler.\nVeri ve içerik CC BY-NC 4.0 · https://ysfdurak.github.io/kesit-istatistik/\n'
+BENIOKU = 'Kesit İstatistik · ders alıştırmaları veri paketi\n\nBu klasördeki CSV dosyaları Kesit uygulamalarının ortak kurgusal veri setlerinden alınmıştır (Anadolu Market, Kanat Havayolları, Lezzet Kurye, Pusula İK, Ilgaz Bank, Pedal İzmir).\nbk_gunluk.csv türetilmiştir: Pedal İzmir yolculuklarının günlük sayısı ve ortalama mesafesi, aynı günün ortalama sıcaklığı ve toplam yağışı.\nDefterler ve Excel kitapları bu klasörü "kesit/" adıyla bekler.\nVeri ve içerik CC BY-NC 4.0 · https://kesit.ysfdurak.com/istatistik/\n'
 zip_yaz(os.path.join(DOCS, 'data', 'kesit-veri.zip'), [('kesit/' + f, open(os.path.join(VERI, f), 'rb').read()) for f in csvler] + [('kesit/BENIOKU.txt', BENIOKU.encode('utf-8'))])
 
 # ---------------------------------------------------------------- defterler
@@ -546,7 +546,7 @@ def tolerans(g):
 defter_zip = []
 for k in sorted(ders, key=lambda x: int(x[1:])):
     b = BILGI.get(k, {'title': k})
-    cells = [hucre('markdown', f'# {k.upper()} · {b["title"]}\n\nKesit İstatistik ders defteri. Önce veri paketini (`kesit-veri.zip`) bu defterin yanına aç; `kesit/` klasörü oluşmalı. Her görevde `cevap` değişkenini hesapla; son satır sonucu beklenenle karşılaştırır.\n\nUygulamadaki ders: https://ysfdurak.github.io/kesit-istatistik/docs/#lesson/{k}'),
+    cells = [hucre('markdown', f'# {k.upper()} · {b["title"]}\n\nKesit İstatistik ders defteri. Önce veri paketini (`kesit-veri.zip`) bu defterin yanına aç; `kesit/` klasörü oluşmalı. Her görevde `cevap` değişkenini hesapla; son satır sonucu beklenenle karşılaştırır.\n\nUygulamadaki ders: https://kesit.ysfdurak.com/istatistik/docs/#lesson/{k}'),
              hucre('code', HAZIRLIK.strip())]
     py = [f'# {k.upper()} · {b["title"]}\n# Kesit İstatistik ders defteri (Python betiği). kesit/ klasörü bu dosyanın yanında olmalı.\n', HAZIRLIK]
     for i, g in enumerate(ders[k], 1):
@@ -592,7 +592,7 @@ for m, ks in sorted(moduller.items()):
               '2. Sonucu sarı "Senin cevabın" hücresine yaz; Kontrol sütunu Doğru ya da Tekrar dene der (tolerans: göreli %0,5 ya da son basamağın yarısı).',
               '3. Bazı görevler (makine öğrenmesi, MCMC, karma model) Excel ile pratik değildir; onları ders defteriyle (Python) çöz.',
               '4. Türetilmiş sütunlar hazır: order_items.tutar, hv_flights.gecikme (dakika), lk_orders.sure (dakika). teslim = lk_orders içinde status = "teslim"; inen = hv_flights içinde status = "landed".',
-              '', 'Veri ve içerik CC BY-NC 4.0 · https://ysfdurak.github.io/kesit-istatistik/']:
+              '', 'Veri ve içerik CC BY-NC 4.0 · https://kesit.ysfdurak.com/istatistik/']:
         bilgi.append([s])
     bilgi.column_dimensions['A'].width = 120
     for ad in sorted(sayfalar):

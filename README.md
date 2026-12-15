@@ -2,7 +2,7 @@
 
 **Sıfırdan ileri seviyeye Türkçe istatistik eğitimi. Kurulum yok, hesap yok.** Formülden önce veriyi görürsün; hesabı adım adım takip eder, sonucu bir iş kararına ve o kararın sınırlarına çevirirsin.
 
-**Dene:** https://ysfdurak.github.io/kesit-istatistik/
+**Dene:** https://kesit.ysfdurak.com/istatistik/
 
 ![Karşılama ekranı](ekran/karsilama.png)
 
@@ -20,7 +20,7 @@
 | ![](ekran/vaka.png) | ![](ekran/alistirma.png) | ![](ekran/ders.png) |
 
 ## Kesit ekosistemi
-Aynı mantıkla hazırlanmış kardeş eğitimler: **[Kesit SQL](https://ysfdurak.github.io/kesit-sql/)**, **[Kesit Power BI](https://ysfdurak.github.io/kesit-powerbi/)**, **[Kesit Python](https://ysfdurak.github.io/kesit-python/)** ve **[Kesit Excel](https://ysfdurak.github.io/kesit-excel/)**. Önerilen akış: SQL ile veriyi hazırla → Python ile test et → Power BI ile raporla → istatistikle yorumla. Kesit İstatistik'teki vakalar, kardeş uygulamalardaki CSV'lerin aynısını kullanır; Python kodları veriyi doğrudan [kesit-python](https://github.com/ysfdurak/kesit-python/tree/main/data) deposundan okur. İlgili derslerin sonunda ayrıca o kavramın SQL, DAX ve Python karşılığı bulunur.
+Aynı mantıkla hazırlanmış kardeş eğitimler: **[Kesit SQL](https://kesit.ysfdurak.com/sql/)**, **[Kesit Power BI](https://kesit.ysfdurak.com/powerbi/)**, **[Kesit Python](https://kesit.ysfdurak.com/python/)** ve **[Kesit Excel](https://kesit.ysfdurak.com/excel/)**. Önerilen akış: SQL ile veriyi hazırla → Python ile test et → Power BI ile raporla → istatistikle yorumla. Kesit İstatistik'teki vakalar, kardeş uygulamalardaki CSV'lerin aynısını kullanır; Python kodları veriyi doğrudan [kesit-python](https://github.com/ysfdurak/kesit-python/tree/main/data) deposundan okur. İlgili derslerin sonunda ayrıca o kavramın SQL, DAX ve Python karşılığı bulunur.
 
 ## Nasıl çalışıyor?
 - Sunucu yok: HTML, CSS ve JavaScript; hesaplar tarayıcıda çalışır. Ders içi hesaplayıcılar SciPy referanslarıyla, vaka sonuçları pandas/scipy/statsmodels ile üretilir ve otomatik denetimlerle karşılaştırılır.
@@ -29,7 +29,7 @@ Aynı mantıkla hazırlanmış kardeş eğitimler: **[Kesit SQL](https://ysfdura
 
 
 ## İngilizce tanıtım turu
-Arayüz Türkçe kalır. İngilizce okuyan ziyaretçi için adresin sonuna `?lang=en` eklenir ([https://ysfdurak.github.io/kesit-istatistik/?lang=en](https://ysfdurak.github.io/kesit-istatistik/?lang=en)): her ekranı anlatan bir rehber paneli ve menü/başlıklarda İngilizce karşılıklar açılır; `?lang=tr` kapatır. Ayrıntı: [INGILIZCE-TUR.md](INGILIZCE-TUR.md).
+Arayüz Türkçe kalır. İngilizce okuyan ziyaretçi için adresin sonuna `?lang=en` eklenir ([https://kesit.ysfdurak.com/istatistik/?lang=en](https://kesit.ysfdurak.com/istatistik/?lang=en)): her ekranı anlatan bir rehber paneli ve menü/başlıklarda İngilizce karşılıklar açılır; `?lang=tr` kapatır. Ayrıntı: [INGILIZCE-TUR.md](INGILIZCE-TUR.md).
 ## Kendi bilgisayarında açma
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
@@ -37,7 +37,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 Sonra [127.0.0.1:8000](http://127.0.0.1:8000/) adresini aç. Windows'ta `py -m http.server ...`.
 
 ## Kaynak, üretim ve denetim
-- Yayınlanan uygulama `docs/` klasöründedir. GitHub Pages `main` dalının kökünden yayınlar; kökteki `index.html` adresteki `#…` bölümünü koruyarak `docs/`'a yönlendirir (ör. `/kesit-istatistik/#path/analist`). Ayarlar → Pages'te kaynak `/docs` seçilirse yönlendirmeye gerek kalmaz; ikisi de çalışır.
+- Yayınlanan uygulama `docs/` klasöründedir. GitHub Pages `main` dalının kökünden yayınlar; kökteki `index.html` adresteki `#…` bölümünü koruyarak `docs/`'a yönlendirir (ör. `/istatistik/#path/analist`). Ayarlar → Pages'te kaynak `/docs` seçilirse yönlendirmeye gerek kalmaz; ikisi de çalışır.
 - Kök dizindeki Python betikleri içerik ve referans üretir. Yapı, dosyaların görevi ve yeniden üretim sırası: **[NASIL.md](NASIL.md)**. Eğitim amaçlı ayrıntılı proje rehberi (kararlar, kod turu, mülakat soruları): **[PROJE_REHBERI.md](PROJE_REHBERI.md)**.
 - Denetim: `node verify.cjs`, `node verify-engine.cjs`, `node verify-visual.cjs`, `node verify-quality.cjs`, `node verify-v9.cjs`. GitHub Actions her değişiklikte hepsini çalıştırır.
 - [Sürüm notları](research/surum-notlari.md) · [V9 değerlendirme raporu](research/degerlendirme-v9.md)
@@ -57,9 +57,9 @@ Hata ve önerileri bu deponun [Issues](https://github.com/ysfdurak/kesit-istatis
 - A practice workshop with 33 question types that generate new numbers each time, a placement test, 32 common mistakes and 48 interview questions.
 - Progress stays in the browser and can be backed up to a file.
 
-The interface and lessons are in Turkish. Add `?lang=en` to the address ([ysfdurak.github.io/kesit-istatistik/?lang=en](https://ysfdurak.github.io/kesit-istatistik/?lang=en)) for an English guide that explains each screen.
+The interface and lessons are in Turkish. Add `?lang=en` to the address ([kesit.ysfdurak.com/istatistik/?lang=en](https://kesit.ysfdurak.com/istatistik/?lang=en)) for an English guide that explains each screen.
 
-Try it: https://ysfdurak.github.io/kesit-istatistik/ · Sister apps: [SQL](https://github.com/ysfdurak/kesit-sql), [Power BI](https://github.com/ysfdurak/kesit-powerbi), [Python](https://github.com/ysfdurak/kesit-python), [Excel](https://github.com/ysfdurak/kesit-excel).
+Try it: https://kesit.ysfdurak.com/istatistik/ · Sister apps: [SQL](https://github.com/ysfdurak/kesit-sql), [Power BI](https://github.com/ysfdurak/kesit-powerbi), [Python](https://github.com/ysfdurak/kesit-python), [Excel](https://github.com/ysfdurak/kesit-excel).
 
 ## Sorumluluk notu
 Ücretsiz, ticari olmayan bir eğitim ve portföy projesidir; içerik “olduğu gibi” sunulur. Veri setlerindeki tüm şirketler, kişiler ve kayıtlar hayalidir.
@@ -67,7 +67,7 @@ Try it: https://ysfdurak.github.io/kesit-istatistik/ · Sister apps: [SQL](https
 ## Uçtan uca vaka: depo toplama süresi
 Dört Kesit uygulaması tek bir iş sorusunda birleşir: Anadolu Market Gebze deposunda raf düzeni değişti; toplama süresi kısaldı mı, kısaldıysa yaymaya yeter mi? SQL → Python → Power BI → İstatistik. Her adım öncekinin beklenen çıktısıyla başlar ve sonrakini açar; ilerleme tarayıcıda `kesit.vaka.depo` anahtarında ortaktır.
 
-- Bu uygulamadaki adım: [/kesit-istatistik/vaka/depo/](https://ysfdurak.github.io/kesit-istatistik/vaka/depo/). 4. adım: Welch t-testi ve güven aralığıyla karar sınırı: istatistiksel fark var, ama 4 sn'lik operasyon eşiğine yetiyor mu? Sayfa `docs/analysis-engine.js` motorunu kullanır; sonuçlar `verify-vaka.cjs` ile SciPy değerlerine karşı CI'da denetlenir.
+- Bu uygulamadaki adım: [/istatistik/vaka/depo/](https://kesit.ysfdurak.com/istatistik/vaka/depo/). 4. adım: Welch t-testi ve güven aralığıyla karar sınırı: istatistiksel fark var, ama 4 sn'lik operasyon eşiğine yetiyor mu? Sayfa `docs/analysis-engine.js` motorunu kullanır; sonuçlar `verify-vaka.cjs` ile SciPy değerlerine karşı CI'da denetlenir.
 - Veri ve sayfa üreteci: [ysfdurak.github.io › vaka/depo-kaynak](https://github.com/ysfdurak/ysfdurak.github.io/tree/main/vaka/depo-kaynak). Sayfayı elle düzenleme; üreteçte değiştirip dört depoya yeniden yaz.
 
 ## Lisans
