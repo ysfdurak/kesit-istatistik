@@ -9,9 +9,9 @@ const nf = (x, d = 2) => Number(x).toLocaleString('tr-TR', {maximumFractionDigit
 const lessonById = id => C.lessons.find(l => l.id === id);
 const lessonLink = id => { const l = lessonById(id); return l ? `<a class="v9-chip" href="#lesson/${id}">${esc(id.slice(1))} · ${esc(l.title)}</a>` : ''; };
 const APPS = {
-  sql: {name: 'Kesit SQL', url: 'https://ysfdurak.github.io/kesit-sql/'},
-  powerbi: {name: 'Kesit Power BI', url: 'https://ysfdurak.github.io/kesit-powerbi/'},
-  python: {name: 'Kesit Python', url: 'https://ysfdurak.github.io/kesit-python/'}
+  sql: {name: 'Kesit SQL', url: 'https://kesit.ysfdurak.com/sql/'},
+  powerbi: {name: 'Kesit Power BI', url: 'https://kesit.ysfdurak.com/powerbi/'},
+  python: {name: 'Kesit Python', url: 'https://kesit.ysfdurak.com/python/'}
 };
 
 /* ---------- kayıt ---------- */

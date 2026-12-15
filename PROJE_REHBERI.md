@@ -10,7 +10,7 @@
 |---|---|
 | Ne | Sıfırdan ileri seviyeye Türkçe istatistik eğitimi: 30 modül, 120 ders, alıştırma, vaka, mülakat |
 | Kimin için | Veri analisti/BI, veri bilimi, ML, süreç-kalite yolunda ilerleyen; özellikle iş hayatında istatistiği karar için kullanacak kişi |
-| Canlı | https://ysfdurak.github.io/kesit-istatistik/ (uygulama `docs/` altında) |
+| Canlı | https://kesit.ysfdurak.com/istatistik/ (uygulama `docs/` altında) |
 | Depo | `ysfdurak/kesit-istatistik` (tek dal `main`; kaynak ve yayın aynı yerde) |
 | Durum | V9 + V10 (Kasım 2026). Gerçek öğrenci pilotu yapılmadı |
 | Sunucu | Yok. GitHub Pages; ilerleme tarayıcıda (`localStorage`) |
