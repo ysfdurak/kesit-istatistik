@@ -1,6 +1,7 @@
 """Tarayıcı ön test denetimi (ön test 18 Aralık 2026): iki sekme ve telefonda atölye taşması. Çalıştırma: python3 tests/tarayici_on_test.py
 Aynı tarayıcıda iki sekme açıkken bir sekmenin kaydı öbüründe verilen cevapları silmemeli. Eskiden her bölüm (ana ilerleme
 kesit-stat-v1, ders görevleri kesit-istatistik-v10) açılışta okuduğunu bellekte tutup tamamını yazıyordu: son yazan kazanıyordu.
+Tur 2 (19 Aralık 2026): cevabı 1000'den büyük görevde Türkçe binlikle yazılan "1.228" (cevap 1228) reddediliyordu.
 Playwright Chromium ister."""
 import functools, http.server, json, os, sys, threading
 from playwright.sync_api import sync_playwright
@@ -48,6 +49,16 @@ def main():
         if not atolyeler: sorun.append('atölye listesi boş: test yanlış ekranda')
         if tasan: sorun.append(f'telefonda yana taşan atölye {len(tasan)}/{len(atolyeler)}: ' + ', '.join(tasan[:4]))
         ana = json.loads(a.evaluate("() => localStorage.getItem('kesit-stat-v1')") or '{}')
+        # Tur 2: binlik ayraçlı Türkçe yazım (s20-v3, cevap 1228) kabul edilmeli; yanlış değer reddedilmeli
+        c = ctx.new_page(); c.on('pageerror', lambda e: hatalar.append(str(e)))
+        c.goto(adres + '#lesson/s20'); c.wait_for_selector('#v10-in-s20-v3', timeout=60000)
+        def dene(deger):
+            c.fill('#v10-in-s20-v3', deger); c.click('[data-v10="denetle"][data-id="s20-v3"]'); c.wait_for_timeout(300)
+            return c.inner_text('[data-v10-id="s20-v3"] .feedback')
+        if 'Doğru' not in dene('1.228'):
+            sorun.append('binlik ayraçlı 1.228 (cevap 1228) reddedildi')
+        if 'Doğru' in dene('1.300') or 'Doğru' in dene('12.28'):
+            sorun.append('yanlış değer kabul edildi (1.300 ya da 12.28)')
         tarayici.close()
     srv.shutdown()
     if 's59-v1' not in v10: sorun.append("ders görevi: A sekmesinde çözülen s59-v1 silindi")

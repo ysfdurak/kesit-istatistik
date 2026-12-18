@@ -81,13 +81,18 @@ ${t.ipucu ? `<button class="btn" data-v10="ipucu" data-id="${t.id}">İpucu</butt
     if (b.dataset.v10 === 'coz') { geri.innerHTML = `<div class="feedback">Beklenen sonuç: <b>${bicim(t.cevap, t.d)}</b> (kabul aralığı ±${bicim(tolerans(t), Math.max(t.d, 2) + 1)})</div>` + kodHTML(t); return; }
     const ham = li.querySelector('input').value, v = sayi(ham);
     if (!isFinite(v)) { geri.innerHTML = '<div class="feedback bad">Bir sayı yaz: ondalık için virgül ya da nokta kullanabilirsin (0,123 veya 0.123).</div>'; return; }
-    const ok = Math.abs(v - t.cevap) <= tolerans(t) + 1e-12;
+    /* Tur 2 (19 Aralık 2026): "1.228" Türkçede binlik de okunur; cevabı 1000'den büyük 38 görevde binlikle yazan doğru cevap reddediliyordu.
+       Yalnız bu iki anlamlı yazımda binlik okuması cevaba uyuyorsa kabul edilir ve nasıl okunduğu söylenir. */
+    const uyar = x => Math.abs(x - t.cevap) <= tolerans(t) + 1e-12;
+    const binlik = /^-?\d{1,3}\.\d{3}$/.test(String(ham).trim()) ? Number(String(ham).trim().replace('.', '')) : null;
+    const binlikOk = !uyar(v) && binlik !== null && uyar(binlik);
+    const ok = uyar(v) || binlikOk;
     const r = kayit[t.id] || {a: 0};
     r.a = (r.a || 0) + 1; r.v = ham; r.t = Date.now(); if (ok) r.ok = true;
     kayit[t.id] = r; sakla();
     li.classList.toggle('ok', !!r.ok);
     geri.innerHTML = ok
-      ? `<div class="feedback good">✓ Doğru. Beklenen: <b>${bicim(t.cevap, t.d)}</b></div>`
+      ? `<div class="feedback good">✓ Doğru. Beklenen: <b>${bicim(t.cevap, t.d)}</b>${binlikOk ? ` (yazdığın <b>${esc(String(ham).trim())}</b> binlik ayraçla okundu: ${bicim(binlik, 0)})` : ''}</div>`
       : `<div class="feedback bad">Tekrar dene. ${Math.abs(v) > 0 && Math.abs(t.cevap / v - 100) < 1 ? 'Sonucu yüzde olarak mı yazdın? Soru oran istiyor olabilir. ' : Math.abs(v * 100 - t.cevap) < Math.abs(t.cevap) * 0.01 ? 'Soru yüzde istiyor: oranı 100 ile çarp. ' : ''}${r.a >= 2 ? 'İki denemeden sonra çözümü açıp kodu inceleyebilirsin.' : ''}</div>`;
     ilerleme(ders);
   });
