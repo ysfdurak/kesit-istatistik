@@ -10,8 +10,10 @@ on:
       - 'verify*.cjs'
       - 'vaka/**'
       - '.github/workflows/verify.yml'
+      - 'tests/**'
   pull_request:
     paths:
+      - 'tests/**'
       - 'docs/**'
       - 'ders/**'
       - 'tools/**'
@@ -59,3 +61,9 @@ jobs:
           diff -u /tmp/sitemap-onceki.txt /tmp/sitemap-yeni.txt || { echo '::error::sitemap.xml adresleri güncel değil: node tools/ders-sayfalari.mjs çalıştırıp commit et'; exit 1; }
           git diff --exit-code -- ders || { echo '::error::ders/ sayfaları docs/content.js ile uyumsuz: node tools/ders-sayfalari.mjs çalıştırıp commit et'; exit 1; }
           if [ -n "$(git ls-files --others --exclude-standard -- ders)" ]; then echo '::error::ders/ altında commit edilmemiş üretilmiş sayfa var'; git ls-files --others --exclude-standard -- ders; exit 1; fi
+  tarayici-on-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: pip install playwright==1.* && python3 -m playwright install --with-deps chromium
+      - run: python3 tests/tarayici_on_test.py # iki sekmede ilerleme kaybolmasın, atölyeler telefonda taşmasın (ön test 18 Aralık 2026)

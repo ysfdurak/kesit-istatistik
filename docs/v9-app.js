@@ -24,6 +24,12 @@ function validStore(s) {
 }
 try { const raw = localStorage.getItem(KEY); if (raw) { const s = JSON.parse(raw); if (validStore(s)) store = {...store, ...s}; else storeError = 'format'; } } catch (e) { storeError = 'okuma'; }
 function save() { if (storeError === 'format') return false; try { localStorage.setItem(KEY, JSON.stringify(store)); return true; } catch (e) { return false; } }
+/* İki sekme: öbür sekmenin kaydı birleştirilir (importState ile aynı kural, ama yazmadan). Ön test 18 Aralık 2026. */
+if (typeof g.addEventListener === 'function') g.addEventListener('storage', e => {
+  if (e.key !== KEY || !e.newValue || storeError) return; let s; try { s = JSON.parse(e.newValue); } catch (x) { return; } if (!validStore(s)) return;
+  const pr = {...s.practice, ...store.practice}; Object.entries(s.practice).forEach(([k, v]) => { const o = store.practice[k]; if (!o || v.a > o.a) pr[k] = v; });
+  store = {...store, practice: pr, cases: {...s.cases, ...store.cases}, interview: {...s.interview, ...store.interview}, placement: store.placement || s.placement || null};
+});
 function toast(t) { const el = $('#toast'); if (!el) return; el.textContent = t; el.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => { el.style.display = 'none'; }, 3000); }
 function copyText(t) {
   const ok = () => toast('Kod kopyalandı.');
