@@ -9,6 +9,13 @@
   let kayit = {};
   try { kayit = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { kayit = {}; }
   const sakla = () => { try { localStorage.setItem(KEY, JSON.stringify(kayit)); } catch (e) { /* özel pencere: yalnız bu oturum */ } };
+  /* İki sekme: öbür sekmenin kaydı birleştirilir (doğru bir kez doğru kalır, deneme sayısı büyük olan); yoksa son yazan sekme
+     öbüründe çözülen görevleri silerdi. Burada yazılmaz. Ön test 18 Aralık 2026. */
+  if (typeof g.addEventListener === 'function') g.addEventListener('storage', e => {
+    if (e.key !== KEY || !e.newValue) return; let o; try { o = JSON.parse(e.newValue); } catch (x) { return; } if (!o || typeof o !== 'object' || Array.isArray(o)) return;
+    for (const k in o) { const v = o[k]; if (!/^s\d{2,3}-v\d$/.test(k) || !v || typeof v !== 'object') continue; const b = kayit[k] || {};
+      kayit[k] = Object.assign({}, v, b, {ok: !!(v.ok || b.ok), a: Math.max(Number(v.a) || 0, Number(b.a) || 0)}); }
+  });
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const soruHTML = s => esc(s).replace(/&lt;(\/?)b&gt;/g, '<$1b>');
   const tolerans = t => Math.max(Math.abs(t.cevap) * 0.005, 0.5 * Math.pow(10, -t.d), t.tol || 0); // tol: rastgelelik ya da kütüphane sürümü farkı için ek pay
