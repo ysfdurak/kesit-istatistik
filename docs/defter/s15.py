@@ -27,7 +27,7 @@ gunluk = pd.read_csv(V + "bk_gunluk.csv", parse_dates=["tarih"])
 teslim = lk[lk.status == "teslim"]            # teslim edilen siparişler
 inen = flights[flights.status == "landed"]     # inen uçuşlar
 
-# %% Görev 1: Teslim edilen siparişlerde ardışık iki sipariş arasındaki süre (dakika) üstel kabul edilirse ortalaması kaç? (placed_at sıralı, farkların ortalaması, 3 basamak)
+# %% Görev 1: Tüm siparişlerde (gelen sipariş akışı; iptal edilen sipariş de gelmiştir) ardışık iki sipariş arasındaki süre (dakika) üstel kabul edilirse ortalaması kaç? (placed_at sıralı, farkların ortalaması, 3 basamak)
 s = lk.placed_at.sort_values().diff().dt.total_seconds().dropna() / 60; cevap = s.mean()
 assert abs(cevap - 18.372412) <= 0.09186206000000001, cevap
 print("Görev 1:", round(cevap, 3), "✓")

@@ -49,6 +49,14 @@ for (const k in A.dersler) for (const t of A.dersler[k]) {
   assert(Math.abs(yuv - t.cevap) <= K.tolerans(t) + 1e-12, t.id + ': yuvarlanmış cevap kabul edilmiyor');
   assert(K.tolerans(t) < Math.max(Math.abs(t.cevap) * 0.05, 1.01 * Math.pow(10, -t.d) + (t.tol || 0)), t.id + ': tolerans çok geniş');
 }
+// Karar 19 Aralık 2026: sayım görevi yalnız tam doğruyu kabul eder (s04-v3'te ">" yerine ">=" 223 diyordu ve kabul ediliyordu);
+// örneklem büyüklüğü (gereken n, s20) formül farkıyla ±1 değişebildiği için oransal payını korur.
+const bul = id => Object.values(A.dersler).flat().find(t => t.id === id);
+for (const id of ['s01-v1', 's04-v3', 's57-v3', 's115-v2']) { const t = bul(id); assert(K.tolerans(t) === 0.5 && Math.abs(t.cevap + 1 - t.cevap) > K.tolerans(t), id + ': sayımda bir eksik/fazla kabul edilmemeli'); }
+for (const id of ['s20-v1', 's20-v2']) assert(K.tolerans(bul(id)) > 1, id + ': örneklem büyüklüğü oransal payını korumalı');
+// Karar: s15 görevinin metni anahtar koduyla aynı kümeyi (tüm siparişler) söyler
+assert(/Tüm siparişlerde/.test(bul('s15-v1').soru) && !/Teslim edilen siparişlerde/.test(bul('s15-v1').soru), 's15-v1 metni anahtarla çelişiyor');
 const html = K.panel('s05');
+assert(html.includes('>Kontrol et</button>'), 'ortak sözlük: cevap düğmesi "Kontrol et"');
 assert(html.includes('defter/s05.ipynb') && html.includes('excel/modul-02.xlsx') && html.includes('data-v10="denetle"'), 'panel bağlantıları');
 console.log(`V10 alıştırmaları tamam: ${C.lessons.length} ders, ${gorev} görev, ${new Set(C.lessons.map(l => l.module)).size} Excel kitabı.`);
