@@ -18,7 +18,10 @@
   });
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const soruHTML = s => esc(s).replace(/&lt;(\/?)b&gt;/g, '<$1b>');
-  const tolerans = t => Math.max(Math.abs(t.cevap) * 0.005, 0.5 * Math.pow(10, -t.d), t.tol || 0); // tol: rastgelelik ya da kütüphane sürümü farkı için ek pay
+  // Sayım görevi (tam sayı cevap, ek pay yok) yalnız tam doğruyu kabul eder (karar 19 Aralık 2026): oransal %0,5 pay ">" yerine ">="
+  // hatasını (s04-v3) ve eksik süzgeci (s01-v1) de kabul ediyordu. Örneklem büyüklüğü (gereken n) formül farkıyla ±1 değişebildiği için hariç.
+  const sayim = t => t.d === 0 && Number.isInteger(t.cevap) && !t.tol && !/gereken\s+(örneklem|n\b)|örneklem büyüklüğü/i.test(String(t.soru || ''));
+  const tolerans = t => sayim(t) ? 0.5 : Math.max(Math.abs(t.cevap) * 0.005, 0.5 * Math.pow(10, -t.d), t.tol || 0); // tol: rastgelelik ya da kütüphane sürümü farkı için ek pay
   const bicim = (v, d) => Number(v).toLocaleString('tr-TR', {minimumFractionDigits: d, maximumFractionDigits: d});
   function sayi(s) {
     s = String(s).trim().replace(/\s/g, '').replace(/[%₺]/g, '').replace(/^TL|TL$/i, '');
@@ -56,7 +59,7 @@ ${m ? `<a class="btn" href="excel/modul-${iki(m)}.xlsx" download>Excel kitabı �
 <p class="v10-soru"><b>Görev ${i + 1}.</b> ${soruHTML(t.soru)}</p>
 <div class="v10-giris"><label class="sr-only" for="v10-in-${t.id}">Görev ${i + 1} cevabı</label>
 <input id="v10-in-${t.id}" inputmode="decimal" autocomplete="off" placeholder="${t.d ? 'ör. ' + bicim(0, t.d) : 'tam sayı'}" value="${k.v != null ? esc(k.v) : ''}">
-<button class="btn primary" data-v10="denetle" data-id="${t.id}">Denetle</button>
+<button class="btn primary" data-v10="denetle" data-id="${t.id}">Kontrol et</button>
 ${t.ipucu ? `<button class="btn" data-v10="ipucu" data-id="${t.id}">İpucu</button>` : ''}
 <button class="btn" data-v10="coz" data-id="${t.id}">Çözümü göster</button></div>
 <div class="v10-geri" data-v10-geri="${t.id}" aria-live="polite">${k.ok ? `<div class="feedback good">✓ Doğru. Beklenen: <b>${bicim(t.cevap, t.d)}</b></div>` : ''}</div>
@@ -116,5 +119,5 @@ ${t.ipucu ? `<button class="btn" data-v10="ipucu" data-id="${t.id}">İpucu</butt
     if (s && s.v10 && typeof s.v10 === 'object') { for (const k in s.v10) { const v = s.v10[k]; if (/^s\d{2,3}-v\d$/.test(k) && v && typeof v === 'object') kayit[k] = Object.assign({}, kayit[k] || {}, {ok: !!(v.ok || (kayit[k] && kayit[k].ok)), a: Number(v.a) || 0}); } sakla(); }
     return eskiImport.apply(this, arguments);
   };
-  g.KesitV10 = {panel, sayi, tolerans, _kayit: () => kayit};
+  g.KesitV10 = {panel, sayi, tolerans, sayim, _kayit: () => kayit};
 })(window);

@@ -123,7 +123,7 @@ G('s13', 'Aynı λ ile bir günde 3 ya da daha fazla teknik rötar olasılığı
 G('s14', 'Çalışan bağlılık puanının (engagement) z puanı 4,5 için kaç? (ortalama ve std ddof = 1 anketin tamamından, boşlar hariç; 3 basamak)', 'e = survey.engagement.dropna(); cevap = (4.5 - e.mean()) / e.std()', 3)
 G('s14', 'Bağlılık normal dağılsaydı puanın 3\'ün altında olma olasılığı (aynı ortalama ve std, 4 basamak)', 'e = survey.engagement.dropna(); cevap = stats.norm.cdf(3, e.mean(), e.std())', 4)
 G('s14', 'Gerçekte 3\'ün altındaki oran (4 basamak); normal yaklaşımla karşılaştır.', 'cevap = (survey.engagement.dropna() < 3).mean()', 4)
-G('s15', 'Teslim edilen siparişlerde ardışık iki sipariş arasındaki süre (dakika) üstel kabul edilirse ortalaması kaç? (placed_at sıralı, farkların ortalaması, 3 basamak)', 's = lk.placed_at.sort_values().diff().dt.total_seconds().dropna() / 60; cevap = s.mean()', 3)
+G('s15', 'Tüm siparişlerde (gelen sipariş akışı; iptal edilen sipariş de gelmiştir) ardışık iki sipariş arasındaki süre (dakika) üstel kabul edilirse ortalaması kaç? (placed_at sıralı, farkların ortalaması, 3 basamak)', 's = lk.placed_at.sort_values().diff().dt.total_seconds().dropna() / 60; cevap = s.mean()', 3)
 G('s15', 'Kart harcama tutarlarının (mutlak) log ortalaması (doğal log, 3 basamak): lognormal parametresi μ', 'cevap = np.log(txns[txns.txn_type == "kart_harcama"].amount.abs()).mean()', 3)
 G('s15', 'Aynı log değerlerin standart sapması σ (ddof = 1, 3 basamak)', 'cevap = np.log(txns[txns.txn_type == "kart_harcama"].amount.abs()).std()', 3)
 G('s16', 'Serbestlik derecesi 24 olan t dağılımında %95 iki yönlü kritik değer (3 basamak)', 'cevap = stats.t.ppf(.975, 24)', 3)

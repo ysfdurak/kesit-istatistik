@@ -42,7 +42,7 @@
       "KARİYER": "Career",
       "REFERANS": "Reference",
       "Başlangıç rehberi": "Getting started",
-      "İş problemi çöz": "Solve a business problem",
+      "Atölye": "Workshop",
       "Kavramı gör": "See the concept",
       "Konu panoları": "Topic boards",
       "İlerlemem": "My progress",

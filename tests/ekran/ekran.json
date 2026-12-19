@@ -1,0 +1,44 @@
+{
+ "_aciklama": "Kesit İstatistik ortak ekran testi (ysfdurak.com/sablonlar/ekran-testleri). Yerelde: python3 -m http.server 8765 -d docs & python3 tests/ekran/ekran_testleri.py --adres http://127.0.0.1:8765/ --ayar tests/ekran/ekran.json",
+ "diller": {"tr": ""},
+ "gorunum": [390, 844],
+ "bekle_ms": 1500,
+ "sure_asimi_ms": 60000,
+ "ortak_oturum": true,
+ "hazirla": [{"js": "async () => { for (let i = 0; i < 100 && !(window.KESIT_DERS_ALISTIRMA && document.querySelector('main') && document.querySelector('main').innerText.trim().length > 20); i++) await new Promise(r => setTimeout(r, 300)); if (!window.KESIT_DERS_ALISTIRMA) throw new Error('Kesit İstatistik açılmadı: içerik yüklenmedi (CSP ya da betik hatası)') }"}],
+ "yok": {
+  "dil": "Kesit Türkçe bir eğitimdir; ?lang=en yalnız İngilizce tanıtım paneli ekler.",
+  "esit": "Aynı kavramı iki ekranda gösteren sayı yok; ders ve görev sayıları verify-v10.cjs ve verify-quality.cjs ile içerikten denetlenir.",
+  "taslak": "Cevap kutusundaki değer yalnız 'Kontrol et' ile kaydedilir (bilinçli: tek sayı, yeniden yazmak kolay); kaydın iki sekmede korunması iki_sekme bölümünde.",
+  "rastgele": "İlerleme kuralları tests/tarayici_on_test.py'de (iki sekme, binlik ayraç, atölye taşması)."
+ },
+ "gecersiz": [
+  {"ad": "Görev cevabı (sayım)", "sayfa": "#lesson/s04", "alan": "#v10-in-s04-v3", "degerler": ["abc", "1,2,3"], "gonder": "[data-v10=denetle][data-id=s04-v3]", "uyari": "sayı|tekrar|okunamadı|yaz|geçersiz"}
+ ],
+ "bos": [
+  {"ad": "Boş cevap", "sayfa": "#lesson/s04", "gonder": "[data-v10=denetle][data-id=s04-v3]", "degismez": "() => localStorage.getItem('kesit-istatistik-v10') || ''", "uyari": "sayı|yaz|boş|gir"}
+ ],
+ "dosya": [
+  {"ad": "Modül Excel kitabı", "sayfa": "#lesson/s05", "indir": "a[href*='excel/modul']", "diller": ["tr"]}
+ ],
+ "iki_sekme": [
+  {"ad": "İki sekmede çözülen görevler", "sayfa": "#lesson/s04",
+   "a": [{"js": "() => { const t = window.KESIT_DERS_ALISTIRMA.dersler.s04[0]; const e = document.querySelector('#v10-in-s04-v1'); e.value = String(t.cevap); e.dispatchEvent(new Event('input', {bubbles: true})) }"}, {"tikla": "[data-v10=denetle][data-id=s04-v1]"}, {"bekle": 800}],
+   "b": [{"js": "() => { const t = window.KESIT_DERS_ALISTIRMA.dersler.s04[1]; const e = document.querySelector('#v10-in-s04-v2'); e.value = String(t.cevap); e.dispatchEvent(new Event('input', {bubbles: true})) }"}, {"tikla": "[data-v10=denetle][data-id=s04-v2]"}, {"bekle": 800}],
+   "kontrol": "() => { const o = JSON.parse(localStorage.getItem('kesit-istatistik-v10') || '{}'); return !!(o['s04-v1'] && o['s04-v1'].ok && o['s04-v2'] && o['s04-v2'].ok) || 'kayıtta: ' + JSON.stringify(o).slice(0, 120) }"}
+ ],
+ "duzen": [
+  {"ad": "Genel bakış", "sayfa": "#home"},
+  {"ad": "Başlangıç", "sayfa": "#start"},
+  {"ad": "Öğrenme yolum", "sayfa": "#path"},
+  {"ad": "Dersler", "sayfa": "#library"},
+  {"ad": "Ders", "sayfa": "#lesson/s04"},
+  {"ad": "Atölye", "sayfa": "#lab"},
+  {"ad": "Atölye çalışması", "sayfa": "#lab/descriptive"},
+  {"ad": "Kavramı gör", "sayfa": "#explore"},
+  {"ad": "İlerlemem", "sayfa": "#progress"},
+  {"ad": "Pratik", "sayfa": "#practice"},
+  {"ad": "Sık hatalar", "sayfa": "#mistakes"},
+  {"ad": "Veri", "sayfa": "#data"}
+ ]
+}
