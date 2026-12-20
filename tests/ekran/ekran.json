@@ -40,5 +40,6 @@
   {"ad": "Pratik", "sayfa": "#practice"},
   {"ad": "Sık hatalar", "sayfa": "#mistakes"},
   {"ad": "Veri", "sayfa": "#data"}
- ]
+ ],
+ "kayma": {"bekle": "#main .current-session"}
 }
