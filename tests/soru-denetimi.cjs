@@ -16,5 +16,5 @@ console.log(yaz('Uygulama soruları', ru));
 assert(ru.kor <= 0.6, 'uygulama sorularının şıkları cevabı ele veriyor');
 const r = olc(sorular);
 console.log(yaz('Kesit İstatistik', r));
-assert(r.kor <= 0.58, 'şıklar cevabı ele veriyor; en kolaylar:\n' + r.eleVerenler.slice(0, 15).map(x => x.id + ' ' + x.q.slice(0, 80)).join('\n'));
+assert(r.kor <= 0.50, 'şıklar cevabı ele veriyor; en kolaylar:\n' + r.eleVerenler.slice(0, 15).map(x => x.id + ' ' + x.q.slice(0, 80)).join('\n'));
 assert(r.enUzun <= 0.45 && r.enKisa <= 0.45, 'doğru şık boyundan anlaşılıyor');
