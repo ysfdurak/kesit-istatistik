@@ -7,6 +7,13 @@ const kok = path.join(__dirname, '..');
 const dosyalar = fs.readdirSync(path.join(kok, 'docs')).filter(f => f.endsWith('.js')).map(f => 'docs/' + f);
 const sorular = topla(dosyalar.map(f => path.join(kok, f)));
 assert(sorular.length >= 120, 'yalnız ' + sorular.length + ' soru bulundu: toplayıcı içeriği okuyamıyor, denetim geçersiz');
+// Uygulama soruları doğru şıkkı 'correct' ile değil ilk sıraya yazarak belirtir; genel toplayıcı onları görmez.
+const w = {}; require('node:vm').runInNewContext(fs.readFileSync(path.join(kok, 'docs/content.js'), 'utf8'), { window: w });
+const uyg = [...new Map(w.COURSE.lessons.map(l => l.applicationCheck).filter(Boolean).map(q => [q.q, { id: q.q.slice(0, 40), q: q.q, o: q.options, a: 0 }])).values()];
+assert(uyg.length >= 25, 'uygulama soruları bulunamadı');
+const ru = olc(uyg);
+console.log(yaz('Uygulama soruları', ru));
+assert(ru.kor <= 0.6, 'uygulama sorularının şıkları cevabı ele veriyor');
 const r = olc(sorular);
 console.log(yaz('Kesit İstatistik', r));
 assert(r.kor <= 0.58, 'şıklar cevabı ele veriyor; en kolaylar:\n' + r.eleVerenler.slice(0, 15).map(x => x.id + ' ' + x.q.slice(0, 80)).join('\n'));
