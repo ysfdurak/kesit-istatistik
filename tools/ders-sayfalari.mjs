@@ -65,9 +65,11 @@ function lessonPage(l, i) {
   };
   const section = (h, body) => (body ? `<h2>${h}</h2>${body}` : '');
   const p = (t) => (t ? `<p>${esc(t)}</p>` : '');
+  // İçerikte doğru şık hep ilk sırada: statik sayfada da sorudan türeyen sabit bir kaydırma uygulanır.
+  const sirali = (q) => { const o = q.options || [], k = [...q.q].reduce((t, c) => t + c.codePointAt(0), 0) % (o.length || 1); return [...o.slice(k), ...o.slice(0, k)]; };
   const mc = (q, title) =>
     q && q.q
-      ? `<div class="tip"><b>${title}</b>${esc(q.q)}<ul>${(q.options || []).map((o) => `<li>${esc(o)}</li>`).join('')}</ul><details><summary>Cevabı göster</summary><p><b>Doğru cevap:</b> ${esc((q.options || [])[q.correct ?? 0])}</p>${p(q.explanation)}</details></div>`
+      ? `<div class="tip"><b>${title}</b>${esc(q.q)}<ul>${sirali(q).map((o) => `<li>${esc(o)}</li>`).join('')}</ul><details><summary>Cevabı göster</summary><p><b>Doğru cevap:</b> ${esc((q.options || [])[q.correct ?? 0])}</p>${p(q.explanation)}</details></div>`
       : '';
   return `${head({ title: l.title, desc, url, jsonLd, css: '../' })}
 <body class="st"><a class="st-skip" href="#icerik">Ana içeriğe geç</a><header class="st-h"><a class="st-b" href="../../">Kesit İstatistik</a><nav aria-label="Konum"><a href="../">Tüm dersler</a></nav></header>
