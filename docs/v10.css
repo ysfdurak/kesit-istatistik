@@ -3,7 +3,7 @@
 .v10-bas h3{margin:6px 0 8px}
 .v10-bas p{margin:0 0 8px;color:var(--ink)}
 .v10-ilerleme{font-size:12px;font-weight:700;color:var(--muted)}
-.v10-liste{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:14px}
+.v10-liste{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .v10-gorev{padding:14px 16px;border:1px solid var(--line);border-radius:9px;background:var(--paper,#fafaf7)}
 .v10-gorev.ok{border-color:#8ca879;background:#f0f5e9}
 .v10-soru{margin:0 0 10px;line-height:1.55}
