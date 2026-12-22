@@ -127,6 +127,8 @@ V10 örneklem testi (27 Kasım 2026):
 **5 dakikalık demo akışı:** ana sayfa → bir öğrenme yolu → ders 30 (regresyon) → "Kesit verisiyle hesapla": eğimi yanlış yaz, ipucu, doğru yaz → çözümü göster (kod) → defteri indir → Excel kitabını göster (Kontrol sütunu) → "aynı veri Kesit SQL'de de var" diye ekosistem menüsü.
 
 ## 12. Değişiklik günlüğü
+
+- **22 Aralık 2026 · ortak çatı:** Depo vakasında odaktaki sayı alanı fare tekerleğiyle değişmez.
 - **2026-11-27 · V10:** her derse Kesit verisiyle 3 görev (360), ders defterleri (.ipynb/.py), 30 modül Excel kitabı, veri paketi, `verify-v10.cjs` ve CI adımı, bu rehber.
 - 2026-11-23 · Depo vakası karar ve değerlendirme kuralları.
 - 2026-11-17 · Lisans: PolyForm Shield 1.0.0.

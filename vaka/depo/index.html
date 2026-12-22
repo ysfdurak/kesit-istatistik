@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-gwNUwmJ57xB4h5l8vn4ONQTDeyFg6liSyqx8t1u6G20=' 'sha256-VB7cO75VlwVgVevbFZACnLBdfY+UZkEYKdiN2UAupxQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"><script src="../../tasima.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-5U/voz4CwALx7KbN5eFxSuYPeldwQxuJg8GOryL7DL8=' 'sha256-VB7cO75VlwVgVevbFZACnLBdfY+UZkEYKdiN2UAupxQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"><script src="../../tasima.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>4. adım · İstatistikle karar sınırını açıkla | Depo vakası | Kesit</title>
 <meta name="description" content="Depo toplama vakası, 4. adım: istatistiksel fark var ama operasyonel olarak yeterli mi?">
 <link rel="canonical" href="https://kesit.ysfdurak.com/istatistik/vaka/depo/">
@@ -135,6 +135,8 @@ footer.vk-f{border-top:1px solid var(--line);margin-top:28px;padding-top:14px;fo
 </main>
 <footer class="vk-f"><p>Anadolu Market ve Gebze deposu hayalidir; veri tohumlu bir üreteçle oluşturuldu. Beklenen sonuçlar SQLite, pandas ve SciPy ile ayrıca hesaplanıp bu sayfadaki motorla karşılaştırıldı. İlerlemen yalnız bu tarayıcıda saklanır.</p></footer></div>
 <script>
+/* Sayı alanı odaktayken sayfa kaydırılınca tarayıcı değeri değiştirir; değer korunur (ortak kural: ysfdurak.com/sablonlar/ortak-cati/arayuz.mjs). */
+document.addEventListener('wheel',()=>{const a=document.activeElement;if(a&&a.type==='number')a.blur()},{passive:true,capture:true});
 const VK_KEY='kesit.vaka.depo';
 const vkOku=()=>{try{return JSON.parse(localStorage.getItem(VK_KEY)||'{}')||{}}catch(e){return {}}};
 const vkYaz=(adim,veri)=>{try{const s=vkOku();s.v=1;s[adim]=Object.assign({tamam:true,at:new Date().toISOString()},veri);localStorage.setItem(VK_KEY,JSON.stringify(s))}catch(e){}};
