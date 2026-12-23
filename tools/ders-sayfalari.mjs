@@ -17,6 +17,7 @@ const today = new Date().toISOString().slice(0, 10);
 const ctx = { window: {} };
 vm.createContext(ctx);
 vm.runInContext(readFileSync(join(ROOT, 'docs/content.js'), 'utf8'), ctx);
+vm.runInContext(readFileSync(join(ROOT, 'docs/math.js'), 'utf8'), ctx);
 const C = ctx.window.COURSE;
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -66,7 +67,7 @@ function lessonPage(l, i) {
   const section = (h, body) => (body ? `<h2>${h}</h2>${body}` : '');
   const p = (t) => (t ? `<p>${esc(t)}</p>` : '');
   // İçerikte doğru şık hep ilk sırada: statik sayfada da sorudan türeyen sabit bir kaydırma uygulanır.
-  const sirali = (q) => { const o = q.options || [], k = [...q.q].reduce((t, c) => t + c.codePointAt(0), 0) % (o.length || 1); return [...o.slice(k), ...o.slice(0, k)]; };
+  const sirali = (q) => { const o = q.options || []; return ctx.window.sikSirasi(o.length, q.q).map((i) => o[i]); }; // uygulamadakiyle aynı karıştırma (docs/math.js)
   const mc = (q, title) =>
     q && q.q
       ? `<div class="tip"><b>${title}</b>${esc(q.q)}<ul>${sirali(q).map((o) => `<li>${esc(o)}</li>`).join('')}</ul><details><summary>Cevabı göster</summary><p><b>Doğru cevap:</b> ${esc((q.options || [])[q.correct ?? 0])}</p>${p(q.explanation)}</details></div>`
