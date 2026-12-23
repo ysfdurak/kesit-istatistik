@@ -74,8 +74,7 @@ window.ConceptTeaching = (() => {
 
   function question(id, kind, q) {
     const key = id+'-'+kind;
-    const order = [...q.options];
-    if (([...key].reduce((sum,ch)=>sum+ch.charCodeAt(0),0)%2)===0) order.reverse();
+    const order = window.sikSirasi(q.options.length, key+'|'+q.options[0].label).map(i=>q.options[i]);
     const previous = responses.get(key);
     return `<form class="concept-check" data-concept-id="${esc(id)}" data-concept-kind="${kind}">
       <fieldset><legend>${esc(q.question)}</legend>

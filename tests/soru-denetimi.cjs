@@ -28,7 +28,12 @@ for (let ara = 1; ara <= 8; ara++) { const ayni = yer.filter((x, i) => i >= ara 
 const ru = olc(uyg);
 console.log(yaz('Uygulama soruları', ru));
 assert(ru.kor <= 0.55, 'uygulama sorularının şıkları cevabı ele veriyor');
+// Bu test eskiden 3'ten az şıklı soruyu saymadan geçiyordu; 60 iki şıklı ve 13 üç şıklı soru böyle gözden kaçtı (Aralık 2026).
+const az = [...new Map([...sorular, ...hepsi].map(x => [x.q, x])).values()].filter(x => x.o.length < 4 || new Set(x.o).size < x.o.length);
+assert.deepEqual(az.map(x => x.q), [], 'dört ayrı şıkkı olmayan soru var');
 const r = olc(sorular);
 console.log(yaz('Kesit İstatistik', r));
-assert(r.kor <= 0.47, 'şıklar cevabı ele veriyor; en kolaylar:\n' + r.eleVerenler.slice(0, 15).map(x => x.id + ' ' + x.q.slice(0, 80)).join('\n'));
+assert(r.kor <= 0.39, 'şıklar cevabı ele veriyor; en kolaylar:\n' + r.eleVerenler.slice(0, 15).map(x => x.id + ' ' + x.q.slice(0, 80)).join('\n'));
 assert(r.enUzun <= 0.45 && r.enKisa <= 0.45, 'doğru şık boyundan anlaşılıyor');
+assert(r.ortak <= 0.33, 'öteki şıklarla en çok parça paylaşan şık doğru çıkıyor: yanlışlar ikişerli karşıt düzende yazılmalı');
+assert.deepEqual(r.azSik.map(x => x.id + ' ' + x.q.slice(0, 60)), [], 'dört şıkkı olmayan soru var');
