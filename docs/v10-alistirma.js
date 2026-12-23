@@ -8,7 +8,7 @@
   const KEY = 'kesit-istatistik-v10';
   let kayit = {};
   try { kayit = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { kayit = {}; }
-  const sakla = () => { try { localStorage.setItem(KEY, JSON.stringify(kayit)); } catch (e) { /* özel pencere: yalnız bu oturum */ } };
+  const sakla = () => { try { localStorage.setItem(KEY, JSON.stringify(kayit)); } catch (e) { if (V9.kayitUyari) V9.kayitUyari(); } };   // dolu ya da kapalı depo: ortak uyarı
   /* İki sekme: öbür sekmenin kaydı birleştirilir (doğru bir kez doğru kalır, deneme sayısı büyük olan); yoksa son yazan sekme
      öbüründe çözülen görevleri silerdi. Burada yazılmaz. Ön test 18 Aralık 2026. */
   if (typeof g.addEventListener === 'function') g.addEventListener('storage', e => {
