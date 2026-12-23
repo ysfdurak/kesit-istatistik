@@ -59,6 +59,13 @@ def main():
             sorun.append('binlik ayraçlı 1.228 (cevap 1228) reddedildi')
         if 'Doğru' in dene('1.300') or 'Doğru' in dene('12.28'):
             sorun.append('yanlış değer kabul edildi (1.300 ya da 12.28)')
+        # Dolu depo (denetim, 23 Aralık 2026): kaydedilemeyen ilerleme sessiz kalmaz; dolgu 1 bayta kadar doldurur
+        dol = """()=>{localStorage.removeItem('dolgu');let s='',n=1<<20;while(n>=1){try{localStorage.setItem('dolgu',s+'x'.repeat(n));s+='x'.repeat(n)}catch{n>>=1}}}"""
+        z = tarayici.new_context(service_workers='block').new_page(); z.on('pageerror', lambda e: hatalar.append(str(e)))
+        z.goto(adres + '#lesson/s01'); z.wait_for_selector('#v10-in-s01-v1', timeout=60000); z.evaluate(dol)
+        z.fill('#v10-in-s01-v1', str(z.evaluate("KESIT_DERS_ALISTIRMA.dersler.s01[0].cevap"))); z.click('[data-v10="denetle"][data-id="s01-v1"]'); z.wait_for_timeout(300)
+        if 'kaydedilemedi' not in z.inner_text('#toast'):
+            sorun.append('dolu depo: ders görevi "Doğru" deyip kaydetmiyor, uyarı yok')
         tarayici.close()
     srv.shutdown()
     if 's59-v1' not in v10: sorun.append("ders görevi: A sekmesinde çözülen s59-v1 silindi")

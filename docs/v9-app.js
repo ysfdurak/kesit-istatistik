@@ -23,14 +23,17 @@ function validStore(s) {
     typeof s.cases === 'object' && typeof s.interview === 'object';
 }
 try { const raw = localStorage.getItem(KEY); if (raw) { const s = JSON.parse(raw); if (validStore(s)) store = {...store, ...s}; else storeError = 'format'; } } catch (e) { storeError = 'okuma'; }
-function save() { if (storeError === 'format') return false; try { localStorage.setItem(KEY, JSON.stringify(store)); return true; } catch (e) { return false; } }
+function save() { if (storeError === 'format') return false; try { localStorage.setItem(KEY, JSON.stringify(store)); return true; } catch (e) { kayitUyari(); return false; } }
+/* Atölye, vaka, mülakat ve ders görevlerinin kaydı ayrı anahtarlardadır; yazılamazsa app.js'teki uyarının aynısı çıkar (KIS-01, 23 Aralık 2026). */
+let uyariZ = 0;
+function kayitUyari() { if (Date.now() - uyariZ < 20000) return; uyariZ = Date.now(); toast('İlerleme bu tarayıcıya kaydedilemedi: depolama dolu ya da kapalı (gizli pencere). Kaybetmemek için İlerlemem sayfasından yedeği indir.', 9000); }
 /* İki sekme: öbür sekmenin kaydı birleştirilir (importState ile aynı kural, ama yazmadan). Ön test 18 Aralık 2026. */
 if (typeof g.addEventListener === 'function') g.addEventListener('storage', e => {
   if (e.key !== KEY || !e.newValue || storeError) return; let s; try { s = JSON.parse(e.newValue); } catch (x) { return; } if (!validStore(s)) return;
   const pr = {...s.practice, ...store.practice}; Object.entries(s.practice).forEach(([k, v]) => { const o = store.practice[k]; if (!o || v.a > o.a) pr[k] = v; });
   store = {...store, practice: pr, cases: {...s.cases, ...store.cases}, interview: {...s.interview, ...store.interview}, placement: store.placement || s.placement || null};
 });
-function toast(t) { const el = $('#toast'); if (!el) return; el.textContent = t; el.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => { el.style.display = 'none'; }, 3000); }
+function toast(t, sure) { const el = $('#toast'); if (!el) return; el.textContent = t; el.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => { el.style.display = 'none'; }, sure || 3000); }
 function copyText(t) {
   const ok = () => toast('Kod kopyalandı.');
   if (navigator.clipboard?.writeText) navigator.clipboard.writeText(t).then(ok, () => fallback());
@@ -330,6 +333,7 @@ g.KesitV9 = {
   pages, labels, mount, GEN, cases: X.cases,
   exportState: () => JSON.parse(JSON.stringify(store)),
   importState(s) { if (!validStore(s)) return false; store.practice = {...s.practice, ...store.practice}; Object.entries(s.practice).forEach(([k, v]) => { const o = store.practice[k]; if (!o || v.a > o.a) store.practice[k] = v; }); store.cases = {...s.cases, ...store.cases}; store.interview = {...s.interview, ...store.interview}; store.placement = store.placement || s.placement || null; return save(); },
+  kayitUyari,
   _test: {parseNum, chart, lessonBridge}
 };
 })(window);
