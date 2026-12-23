@@ -35,3 +35,5 @@ const r = olc(sorular);
 console.log(yaz('Kesit İstatistik', r));
 assert(r.kor <= 0.39, 'şıklar cevabı ele veriyor; en kolaylar:\n' + r.eleVerenler.slice(0, 15).map(x => x.id + ' ' + x.q.slice(0, 80)).join('\n'));
 assert(r.enUzun <= 0.45 && r.enKisa <= 0.45, 'doğru şık boyundan anlaşılıyor');
+assert(r.ortak <= 0.33, 'öteki şıklarla en çok parça paylaşan şık doğru çıkıyor: yanlışlar ikişerli karşıt düzende yazılmalı');
+assert.deepEqual(r.azSik.map(x => x.id + ' ' + x.q.slice(0, 60)), [], 'dört şıkkı olmayan soru var');
