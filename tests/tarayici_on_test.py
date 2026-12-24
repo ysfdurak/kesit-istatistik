@@ -68,10 +68,40 @@ def main():
         # Dolu depo (denetim, 23 Aralık 2026): kaydedilemeyen ilerleme sessiz kalmaz; dolgu 1 bayta kadar doldurur
         dol = """()=>{localStorage.removeItem('dolgu');let s='',n=1<<20;while(n>=1){try{localStorage.setItem('dolgu',s+'x'.repeat(n));s+='x'.repeat(n)}catch{n>>=1}}}"""
         z = tarayici.new_context(service_workers='block').new_page(); z.on('pageerror', lambda e: hatalar.append(str(e)))
-        z.goto(adres + '#lesson/s01'); z.wait_for_selector('#v10-in-s01-v1', timeout=60000); z.evaluate(dol)
+        z.goto(adres + '#lesson/s01'); z.wait_for_selector('.v10-kutu > summary', timeout=60000); z.click('.v10-kutu > summary'); z.evaluate(dol)
         z.fill('#v10-in-s01-v1', str(z.evaluate("KESIT_DERS_ALISTIRMA.dersler.s01[0].cevap"))); z.click('[data-v10="denetle"][data-id="s01-v1"]'); z.wait_for_timeout(300)
         if 'kaydedilemedi' not in z.inner_text('#toast'):
             sorun.append('dolu depo: ders görevi "Doğru" deyip kaydetmiyor, uyarı yok')
+        # Temel derste görev paneli kapalı ve isteğe bağlı gelir (KIS-02): ilk derste Python isteyen zorunlu iş görünmez.
+        # Açılınca açık kalır, orta düzey derste eskisi gibi açıktır.
+        k = tarayici.new_context(service_workers='block').new_page(); k.on('pageerror', lambda e: hatalar.append(str(e)))
+        k.goto(adres + '#lesson/s01'); k.wait_for_selector('#v10-s01', timeout=60000)
+        if k.is_visible('#v10-in-s01-v1'): sorun.append('temel ders: Python isteyen görev ilk ekranda açık geliyor')
+        if 'İstersen' not in k.inner_text('#v10-s01') or 'gerekmez' not in k.inner_text('#v10-s01'): sorun.append('temel ders: panelin isteğe bağlı olduğu yazmıyor')
+        if k.locator('#v10-s01 summary').first.count():
+            k.locator('#v10-s01 summary').first.click(); k.wait_for_timeout(200); k.evaluate('render()'); k.wait_for_timeout(200)
+        if not k.is_visible('#v10-in-s01-v1'): sorun.append('temel ders: açılan görev paneli ekran yenilenince kapanıyor')
+        k.goto(adres + '#lesson/s13'); k.wait_for_timeout(500)
+        if not k.is_visible('#v10-in-s13-v1'): sorun.append('orta düzey ders: görev paneli kapalı geliyor')
+        # Tema (KIS-04): seçim yoksa bilgisayarın tercihi; seçim yapılınca o kalır; "Otomatik"e dönülebilir
+        x = tarayici.new_context(service_workers='block', color_scheme='dark').new_page(); x.on('pageerror', lambda e: hatalar.append(str(e)))
+        tema = lambda: x.evaluate('document.documentElement.dataset.theme')
+        x.goto(adres); x.wait_for_timeout(500)
+        if tema() != 'dark': sorun.append('koyu tercihli bilgisayarda açık tema açılıyor')
+        x.emulate_media(color_scheme='light'); x.wait_for_timeout(200)
+        if tema() != 'light': sorun.append('Otomatik: bilgisayarın tercihi değişince tema değişmiyor')
+        x.select_option('#theme-select', 'dark'); x.reload(); x.wait_for_timeout(500)
+        if tema() != 'dark' or x.input_value('#theme-select') != 'dark': sorun.append('seçilen tema yeniden açılışta kayboluyor')
+        x.select_option('#theme-select', 'auto'); x.reload(); x.wait_for_timeout(500)
+        if tema() != 'light' or x.input_value('#theme-select') != 'auto': sorun.append('"Otomatik" seçimi geri dönmüyor')
+        # Koyu temada görev paneli okunur: 24 Aralık 2026'ya kadar beyaz zeminde beyaza yakın yazıydı
+        x.emulate_media(color_scheme='dark'); x.goto(adres + '#lesson/s13'); x.wait_for_timeout(500)
+        zemin = x.evaluate("[...document.querySelectorAll('.v10-panel, .v10-gorev')].map(e => getComputedStyle(e).backgroundColor.match(/\\d+/g).slice(0, 3).reduce((t, v) => t + +v, 0))")
+        if not zemin or max(zemin) > 250: sorun.append(f'koyu temada görev panelinin zemini açık renk: {zemin}')
+        # Telefonda üst çubuk hangi uygulamada olunduğunu söyler (KGH-03); masaüstünde yan menüdeki ad yeter
+        x.set_viewport_size({'width': 390, 'height': 800}); x.wait_for_timeout(200)
+        ad = x.evaluate("(()=>{const e=document.querySelector('header .ust-marka');if(!e)return '';const r=e.getBoundingClientRect();return r.width>0&&r.right<=innerWidth&&r.height>=44?e.innerText.trim():''})()")
+        if ad != 'İstatistik': sorun.append(f'telefonda üst çubukta uygulama adı yok: {ad!r}')
         tarayici.close()
     srv.shutdown()
     if 's59-v1' not in v10: sorun.append("ders görevi: A sekmesinde çözülen s59-v1 silindi")

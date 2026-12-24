@@ -28,6 +28,8 @@
 | Kardeş Kesit uygulamalarıyla **aynı veri** | SQL'de sorguladığın tabloyu Power BI'da raporlayıp burada test edersin | Vakalar ve V10 görevleri gerçek boyutlu kurgusal veride; veri değişirse iki betik yeniden çalıştırılır |
 | Her derste en az 3 denetlenen görev (s27'de 6) | Önceki sürümde derslerin uygulaması rastgele sayılı üreticilerle sınırlıydı; "gerçek veride yapabiliyor muyum?" sorusu cevapsızdı | 363 görev, aynı kod defterde ve Excel'de |
 | Her soruda dört makul şık (22–23 Aralık 2026) | Konuyu bilmeyen biri şıkların uzunluğuna ve kalıbına bakıp doğruyu bulabiliyordu | Kör çözücü ilk ölçümde %82'ydi (şans %33), bugün %35 (şans %25); arada şık sayısı ve ölçüm yöntemi de değişti. `tests/soru-denetimi.cjs` artarsa CI'ı durdurur |
+| Temel 12 derste görev paneli kapalı ve "İstersen" diye gelir (24 Aralık 2026) | İlk ders, Python bilmeyen kişiden tablo indirip satır saymasını istiyordu; telefonda yapılamaz. Ana sayfa ise "Python bilmeden tamamlayabilirsin" diyor | Görevler silinmedi: tıklayınca açılır, başlanmış görev varsa açık gelir. Orta ve ileri derslerde panel açık kalır, metni "kendi bilgisayarında hesapla" der |
+| Tema varsayılanı bilgisayarın tercihi (`docs/tema.js`, 24 Aralık 2026) | Koyu ekran kullanan kişiye beyaz sayfa açılıyordu; ailenin öteki dört üyesi koyu açılıyordu | Menüde Otomatik / Açık / Koyu. Betik `<head>`'de çalışır: gövde boyanmadan karar verilir, beyaz parlama olmaz |
 | Ekranda sürüm kodu yok (24 Aralık 2026) | Bir yerde "V9" yazıyor, dosya adlarında V10 geçiyordu; öğrenciye bir şey söylemiyor | Rozetler kalktı; `v9-`, `v10-` yalnız dosya adında ve kodda kaldı |
 | Tek doğruluk kaynağı: görev kodu | Cevap elle yazılırsa kod, defter ve uygulama birbirinden kopar | Cevap = `exec(kod)`; defterdeki kod aynı metin, `assert` aynı cevabı denetler |
 
@@ -248,6 +250,7 @@ V10 örneklem testi (27 Kasım 2026):
 
 ## 12. Değişiklik günlüğü
 
+- **24 Aralık 2026 (kalan bulgular):** Temel derslerde görev paneli isteğe bağlı (KIS-02), tema "Otomatik" (KIS-04), telefonda üst çubukta uygulama adı (KGH-03). **Ders:** varsayılan değişince o güne kadar az görülen ekran herkesin ekranı olur. Koyu tema açılınca görev panelinin beyaz zeminde beyaza yakın yazı gösterdiği ortaya çıktı; 18 ekran koyu temada tek tek ölçülüp dört renk düzeltildi.
 - **24 Aralık 2026:** Belge `docs/PROJE.md` oldu ve bugünkü koda göre güncellendi. Ekrandaki "V9" rozetleri kalktı, görev sayısı 363 olarak düzeltildi, `tests/sayilar.cjs` eklendi. Aynı gün: ortak gezinme, dolu depoda uyarı.
 - **22–23 Aralık 2026:** Bütün soruların şıkları yeniden yazıldı, kör çözücü denetimi CI'da.
 - **18–19 Aralık 2026:** İki sekmede ilerleme kaybı, telefonda atölye taşması, binlik ayraçlı cevap; ortak sözlük ve ekran testi.

@@ -32,6 +32,9 @@
     return /^-?(\d+\.?\d*|\.\d+)(e-?\d+)?$/i.test(s) ? Number(s) : NaN;
   }
   const modulNo = id => { const l = (g.COURSE && g.COURSE.lessons || []).find(x => x.id === id); return l ? l.module + 1 : null; };
+  const temelMi = id => { const l = (g.COURSE && g.COURSE.lessons || []).find(x => x.id === id); return !!l && l.level === 'temel'; };
+  const acilan = new Set();   // bu oturumda açılan temel ders kutuları: ekran yeniden çizilince kapanmasın
+  document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.v10Kutu; if (k) acilan[e.target.open ? 'add' : 'delete'](k); }, true);
   const iki = n => String(n).padStart(2, '0');
 
   function panel(id) {
@@ -39,9 +42,15 @@
     if (!ts) return '';
     const m = modulNo(id), bitti = ts.filter(t => kayit[t.id] && kayit[t.id].ok).length;
     const veri = [...new Set(ts.flatMap(t => t.veri))].join(', ');
+    /* KIS-02: görevler tabloyu indirip Python ya da Excel'de hesaplamayı ister, telefonda yapılamaz. Temel derslerde panel
+       kapalı ve isteğe bağlı gelir; başlanmış görev varsa ya da bu oturumda açıldıysa açık kalır. */
+    const temel = temelMi(id), acik = !temel || acilan.has(id) || ts.some(t => kayit[t.id]);
+    const ust = temel
+      ? `<details class="v10-kutu" data-v10-kutu="${id}"${acik ? ' open' : ''}><summary><h3 id="v10-b-${id}">İstersen: kendi bilgisayarında gerçek boyutlu veriyle hesapla</h3><span>${ts.length} ek görev${bitti ? ` · ${bitti} tamam` : ''}. Python ya da Excel ister; dersi bitirmek için gerekmez.</span></summary>`
+      : `<span class="eyebrow">UYGULAMA · KESİT VERİSİ</span><h3 id="v10-b-${id}">Kesit verisiyle hesapla</h3>`;
     return `<section class="v10-panel" id="v10-${id}" aria-labelledby="v10-b-${id}">
-<div class="v10-bas"><span class="eyebrow">UYGULAMA · KESİT VERİSİ</span><h3 id="v10-b-${id}">Kesit verisiyle hesapla</h3>
-<p>Bu dersin yöntemini gerçek boyutlu kurgusal veride uygula: ${ts.length} görev, cevabını yaz, uygulama denetlesin.${veri ? ` Kullanılan tablolar: <code>${esc(veri)}</code>.` : ''}</p>
+${ust}<div class="v10-bas">
+<p>Bu dersin yöntemini gerçek boyutlu kurgusal veride uygula: ${ts.length} görev, kendi bilgisayarında hesapla, cevabını yaz, uygulama denetlesin.${veri ? ` Kullanılan tablolar: <code>${esc(veri)}</code>.` : ''}</p>
 <p class="v10-ilerleme" data-v10-ilerleme="${id}">${bitti} / ${ts.length} görev tamam</p></div>
 <ol class="v10-liste">${ts.map((t, i) => gorev(t, i)).join('')}</ol>
 <div class="v10-indir"><b>Bilgisayarında çöz:</b>
@@ -50,7 +59,7 @@
 ${m ? `<a class="btn" href="excel/modul-${iki(m)}.xlsx" download>Excel kitabı · Modül ${m}</a>` : ''}
 <a class="btn" href="data/kesit-veri.zip" download>Veri paketi (.zip, 1 MB)</a>
 <a class="btn" href="defter/kesit-defterler.zip" download>Tüm defterler (.zip)</a>
-<details><summary>Nasıl kullanılır?</summary><p>Veri paketini aç, oluşan <code>kesit/</code> klasörünü defterin yanına koy. Defter her görevi aynı kodla hesaplar ve sonucu <code>assert</code> ile denetler. Excel kitabında veriyi kendi formüllerinle hesapla, sonucu sarı hücreye yaz; Kontrol sütunu Doğru ya da Tekrar dene der. Makine öğrenmesi, MCMC ve karma model görevleri Excel ile pratik değildir; onları defterle çöz.</p></details></div>
+<details><summary>Nasıl kullanılır?</summary><p>Veri paketini aç, oluşan <code>kesit/</code> klasörünü defterin yanına koy. Defter her görevi aynı kodla hesaplar ve sonucu <code>assert</code> ile denetler. Excel kitabında veriyi kendi formüllerinle hesapla, sonucu sarı hücreye yaz; Kontrol sütunu Doğru ya da Tekrar dene der. Makine öğrenmesi, MCMC ve karma model görevleri Excel ile pratik değildir; onları defterle çöz.</p></details></div>${temel ? '</details>' : ''}
 </section>`;
   }
   function gorev(t, i) {
