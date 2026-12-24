@@ -11,9 +11,11 @@ on:
       - 'vaka/**'
       - '.github/workflows/verify.yml'
       - 'tests/**'
+      - 'README.md'
   pull_request:
     paths:
       - 'tests/**'
+      - 'README.md'
       - 'docs/**'
       - 'ders/**'
       - 'tools/**'
@@ -59,6 +61,8 @@ jobs:
         run: node verify-v10.cjs
       - name: Ortak sözlük (beş Kesit'te aynı düğme ve ileti adları, karar 19 Aralık 2026)
         run: node tests/ortak-sozluk.cjs
+      - name: Belgedeki sayılar içerikle aynı
+        run: node tests/sayilar.cjs
       - name: Şıklar cevabı ele vermesin (konuyu bilmeyen çözücü)
         run: node tests/soru-denetimi.cjs
       - name: Check generated lesson pages are up to date

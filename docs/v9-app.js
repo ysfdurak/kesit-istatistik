@@ -43,7 +43,7 @@ function copyText(t) {
 
 /* ---------- ortak bileşenler ---------- */
 function head(eyebrow, title, intro) {
-  return `<div class="page-title"><div><div class="eyebrow">${eyebrow}</div><h1>${title}</h1><div class="intro">${intro}</div></div><span class="pill"><span class="status-dot"></span> V9</span></div>`;
+  return `<div class="page-title"><div><div class="eyebrow">${eyebrow}</div><h1>${title}</h1><div class="intro">${intro}</div></div></div>`;
 }
 function codeTabs(id, items) {
   const avail = items.filter(x => x.code);
@@ -269,7 +269,7 @@ function progressStrip() {
 }
 
 function qualityStrip() {
-  return `<section class="article v9-quality" style="margin-bottom:22px"><div class="eyebrow">V9 · KESİT EKOSİSTEMİ</div><h2>Bu sürümde eklenenler ve sınırları</h2><ul class="v9-links" style="color:var(--ink)"><li><b>${X.cases.length} Kesit vakası:</b> Kesit SQL, Power BI ve Python ile aynı CSV'lerden <code>ecosystem_cases_v9.py</code> ile hesaplandı. Tarayıcıdaki sonuçlar hazır çıktıdır; kod yerelde veya Kesit Python'da çalıştırılır.</li><li><b>${GEN.length} alıştırma üreticisi:</b> her tür otomatik denetimde 300 kez üretilip kontrol edilir; tolerans göreli %0,5'tir.</li><li><b>Seviye testi</b> mevcut derslerin kavram sorularını kullanır; yönlendirir, not vermez.</li><li><b>${Object.values(K.INTERVIEW).flat().length} mülakat sorusu ve ${K.MISTAKES.length} sık hata</b> ders kimlikleriyle bağlıdır; uzman heyeti onayı değildir.</li><li>Gerçek kullanıcı pilotu yapılmadı; öğrenme kazanımı ölçülmedi.</li></ul><p class="v9-muted">Denetim: <code>node verify-v9.cjs</code> (GitHub Actions her değişiklikte çalıştırır). Ayrıntı: depo kökündeki NASIL.md ve research/degerlendirme-v9.md.</p></section>`;
+  return `<section class="article v9-quality" style="margin-bottom:22px"><div class="eyebrow">KESİT EKOSİSTEMİ</div><h2>Bu sürümde eklenenler ve sınırları</h2><ul class="v9-links" style="color:var(--ink)"><li><b>${X.cases.length} Kesit vakası:</b> Kesit SQL, Power BI ve Python ile aynı CSV'lerden <code>ecosystem_cases_v9.py</code> ile hesaplandı. Tarayıcıdaki sonuçlar hazır çıktıdır; kod yerelde veya Kesit Python'da çalıştırılır.</li><li><b>${GEN.length} alıştırma üreticisi:</b> her tür otomatik denetimde 300 kez üretilip kontrol edilir; tolerans göreli %0,5'tir.</li><li><b>Seviye testi</b> mevcut derslerin kavram sorularını kullanır; yönlendirir, not vermez.</li><li><b>${Object.values(K.INTERVIEW).flat().length} mülakat sorusu ve ${K.MISTAKES.length} sık hata</b> ders kimlikleriyle bağlıdır; uzman heyeti onayı değildir.</li><li>Gerçek kullanıcı pilotu yapılmadı; öğrenme kazanımı ölçülmedi.</li></ul><p class="v9-muted">Denetim: <code>node verify-v9.cjs</code> (GitHub Actions her değişiklikte çalıştırır). Ayrıntı: depo kökündeki NASIL.md ve research/degerlendirme-v9.md.</p></section>`;
 }
 
 /* ---------- yönlendirme ve olaylar ---------- */
