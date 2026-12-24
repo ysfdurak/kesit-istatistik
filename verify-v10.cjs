@@ -40,6 +40,7 @@ for (const f of ['ders-alistirma.js', 'v10-alistirma.js', 'v10.css']) assert(sw.
 const ui = {window: {KESIT_DERS_ALISTIRMA: A, COURSE: C, KesitV9: {mount() {}, exportState: () => ({}), importState: () => true}}, document: {addEventListener() {}}, localStorage: {getItem: () => null, setItem() {}}};
 ui.window.window = ui.window; Object.assign(ui, {console});
 vm.createContext(ui);
+for (const f of ['kesit-kayit.js', 'kesit-tekrar.js']) vm.runInContext(fs.readFileSync(path.join(D, f), 'utf8') + ';this.window.KESIT_KAYIT=this.KESIT_KAYIT;this.window.KESIT_TEKRAR=this.KESIT_TEKRAR;', ui);
 vm.runInContext('var window=this.window,document=this.document,localStorage=this.localStorage;' + fs.readFileSync(path.join(D, 'v10-alistirma.js'), 'utf8'), ui);
 const K = ui.window.KesitV10;
 const ornek = {'0,123': 0.123, '0.123': 0.123, '1.234,5': 1234.5, '1,234.5': 1234.5, '%12,5': 12.5, ' -3 ': -3, '1e-3': 0.001, '37,74 TL': 37.74, 'abc': NaN, '': NaN};

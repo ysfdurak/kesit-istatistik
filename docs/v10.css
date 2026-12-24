@@ -27,3 +27,9 @@
 :root[data-theme=dark] .skip{background:var(--surface);color:var(--ink)}
 :root[data-theme=dark] .btn.danger{color:#ff9d92}
 :root[data-theme=dark] .v9-lvl.orta{color:#9cbcff}
+/* Tekrar (KIS-03) */
+nav#nav a .sayac{margin-left:auto;font-size:12px;min-width:22px;text-align:center;padding:1px 6px;border-radius:10px;background:var(--accent);color:var(--accent-ink)}nav#nav a .sayac[hidden]{display:none}
+.tekrar-liste{padding:4px 16px}.tekrar-satir{display:flex;gap:12px;justify-content:space-between;align-items:center;min-height:48px;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}.tekrar-satir:last-child{border-bottom:0}
+.tekrar-satir span{min-width:0}.tekrar-satir small{display:block;color:var(--muted);flex:none}.tekrar-satir b{font-weight:500}.tekrar-satir:hover b{color:var(--accent)}.tekrar-sonuc{margin:14px 0}.tekrar-kart{margin-bottom:18px}
+.tekrar-basla,.tekrar-sonuc a,.tekrar-sonuc button,form[data-tekrar] button{display:inline-flex;align-items:center;min-height:48px}
+.actions:has(.tekrar-basla){margin:18px 0}
