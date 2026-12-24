@@ -59,6 +59,12 @@ def main():
             sorun.append('binlik ayraçlı 1.228 (cevap 1228) reddedildi')
         if 'Doğru' in dene('1.300') or 'Doğru' in dene('12.28'):
             sorun.append('yanlış değer kabul edildi (1.300 ya da 12.28)')
+        # Sürüm rozeti (KIS-06): aynı uygulama bir yerde "V9", bir yerde "V10" yazıyordu; öğrenciye sürüm kodu gösterilmez
+        r = ctx.new_page(); r.on('pageerror', lambda e: hatalar.append(str(e)))
+        for sayfa in ('home', 'path', 'library', 'lab', 'data', 'practice', 'mistakes', 'interview', 'placement', 'review', 'quality', 'curriculum', 'explore', 'progress', 'sources', 'lesson/s05'):
+            r.goto(adres + '#' + sayfa); r.wait_for_timeout(350)
+            rozet = r.evaluate(r"() => (document.body.innerText.match(/(?<![’'\w])V([5-9]|1\d)(?!\w)/) || [])[0]")
+            if rozet: sorun.append(f'#{sayfa}: ekranda sürüm kodu "{rozet}"')
         # Dolu depo (denetim, 23 Aralık 2026): kaydedilemeyen ilerleme sessiz kalmaz; dolgu 1 bayta kadar doldurur
         dol = """()=>{localStorage.removeItem('dolgu');let s='',n=1<<20;while(n>=1){try{localStorage.setItem('dolgu',s+'x'.repeat(n));s+='x'.repeat(n)}catch{n>>=1}}}"""
         z = tarayici.new_context(service_workers='block').new_page(); z.on('pageerror', lambda e: hatalar.append(str(e)))
