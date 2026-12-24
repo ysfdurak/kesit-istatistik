@@ -7,7 +7,7 @@ const ctx = {console, Math, Date, JSON, Number, String, Object, Array, Set, Map,
 ctx.window = ctx; ctx.globalThis = ctx;
 ctx.document = {addEventListener() {}, querySelector: () => null, querySelectorAll: () => []};
 vm.createContext(ctx);
-for (const f of ['content.js', 'math.js', 'analysis-engine.js', 'ecosystem-data-v9.js', 'v9-content.js', 'v9-app.js'])
+for (const f of ['kesit-kayit.js', 'kesit-tekrar.js', 'content.js', 'math.js', 'analysis-engine.js', 'ecosystem-data-v9.js', 'v9-content.js', 'v9-app.js'])
   vm.runInContext(fs.readFileSync('docs/' + f, 'utf8'), ctx, {filename: f});
 const C = ctx.COURSE, X = ctx.KESIT_ECOSYSTEM, K = ctx.KesitV9Content, V = ctx.KesitV9;
 const ids = new Set(C.lessons.map(l => l.id));

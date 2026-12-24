@@ -61,6 +61,8 @@ jobs:
         run: node verify-v10.cjs
       - name: Ortak sözlük (beş Kesit'te aynı düğme ve ileti adları, karar 19 Aralık 2026)
         run: node tests/ortak-sozluk.cjs
+      - name: Ortak kayıt ve tekrar parçası kaynakla aynı (ysfdurak.com/sablonlar/kesit-cekirdek)
+        run: node tests/kesit-cekirdek.cjs
       - name: Belgedeki sayılar içerikle aynı
         run: node tests/sayilar.cjs
       - name: Şıklar cevabı ele vermesin (konuyu bilmeyen çözücü)
@@ -79,6 +81,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: pip install playwright==1.* && python3 -m playwright install --with-deps chromium
+      - run: python3 tests/kayit_test.py # eski kayıt ve yedek eksiksiz açılsın, tekrar kuralı, dolu depo (24 Aralık 2026)
       - run: python3 tests/tarayici_on_test.py # iki sekmede ilerleme kaybolmasın, atölyeler telefonda taşmasın (ön test 18 Aralık 2026)
   ekran:
     # Ortak ekran testi (ysfdurak.com/sablonlar/ekran-testleri), karar 19 Aralık 2026

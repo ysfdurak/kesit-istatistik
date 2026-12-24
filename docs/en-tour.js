@@ -18,6 +18,7 @@
       "Öğrenme yolları": "Learning paths",
       "Dersler": "Lessons",
       "Tekrar": "Review",
+      "Tekrar": "Review",
       "Seviye testi": "Placement test",
       "Pratik": "Practice",
       "Sınavlar": "Exams",
@@ -57,7 +58,7 @@
       const h = location.hash.replace(/^#\/?/, '').split(/[/?&]/)[0];
       if (!h) return 'home';
       if (/^ders-|^lesson$|^l$/.test(h)) return 'lesson';
-      const a = {"path":"paths","library":"curr","placement":"test","progress":"profile","mistakes":"hatalar","interview":"mulakat"};
+      const a = {"path":"paths","library":"curr","placement":"test","progress":"profile","mistakes":"hatalar","interview":"mulakat","tekrar":"review"};
       return a[h] || h;
     },
     guide: {
@@ -67,7 +68,7 @@
       },
       "review": {
         "t": "Review",
-        "p": "Spaced repetition: questions you got wrong come back after increasing intervals until you answer them correctly several times."
+        "p": "Spaced repetition: every lesson question you solve comes back after 1, 3, 7, 16 and 35 days. A wrong answer returns the next day."
       },
       "test": {
         "t": "Placement test",

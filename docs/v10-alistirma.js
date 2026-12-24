@@ -8,11 +8,11 @@
   const KEY = 'kesit-istatistik-v10';
   let kayit = {};
   try { kayit = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { kayit = {}; }
-  const sakla = () => { try { localStorage.setItem(KEY, JSON.stringify(kayit)); } catch (e) { if (V9.kayitUyari) V9.kayitUyari(); } };   // dolu ya da kapalı depo: ortak uyarı
+  const KY = g.KESIT_KAYIT.kur({uygulama: 'istatistik', anahtar: KEY, uyar: m => { const e = document.getElementById('toast'); if (!e) return; e.textContent = m; e.style.display = 'block'; setTimeout(() => { e.style.display = 'none'; }, 9000); }});
+  const sakla = () => KY.yaz(() => JSON.stringify(kayit)).tamam;   // dolu ya da kapalı depo: ortak uyarı (kesit-kayit.js)
   /* İki sekme: öbür sekmenin kaydı birleştirilir (doğru bir kez doğru kalır, deneme sayısı büyük olan); yoksa son yazan sekme
      öbüründe çözülen görevleri silerdi. Burada yazılmaz. Ön test 18 Aralık 2026. */
-  if (typeof g.addEventListener === 'function') g.addEventListener('storage', e => {
-    if (e.key !== KEY || !e.newValue) return; let o; try { o = JSON.parse(e.newValue); } catch (x) { return; } if (!o || typeof o !== 'object' || Array.isArray(o)) return;
+  KY.dinle(o => {
     for (const k in o) { const v = o[k]; if (!/^s\d{2,3}-v\d$/.test(k) || !v || typeof v !== 'object') continue; const b = kayit[k] || {};
       kayit[k] = Object.assign({}, v, b, {ok: !!(v.ok || b.ok), a: Math.max(Number(v.a) || 0, Number(b.a) || 0)}); }
   });

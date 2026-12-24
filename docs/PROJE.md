@@ -63,13 +63,23 @@ Veritabanı yok. Üç küçük kayıt var, hepsi ziyaretçinin kendi tarayıcıs
 
 | Anahtar | İçinde ne var | Örnek |
 |---|---|---|
-| `kesit-stat-v1` | Rol, ders cevapları, okunan dersler, son ders | `{"role":"analist","answers":{"s01-0":true},"last":"s01"}` |
+| `kesit-stat-v1` | Rol, ders cevapları, okunan dersler, son ders, notlar, tekrar sırası (`rv`: kaçıncı aralık, hangi gün) | `{"role":"analist","answers":{"s01-0":true},"last":"s01"}` |
 | `kesit-stat-v9` | Atölye sonuçları, bitirilen vakalar, hazır mülakat soruları, seviye testi | `{"placement":{"s":{"temel":5,"orta":3,"ileri":1},"start":"s13"}}` |
 | `kesit-istatistik-v10` | Ders görevleri: deneme sayısı, son cevap, doğru mu | `{"s05-v1":{"a":2,"v":"37,74","ok":true}}` |
 
 - **Neden üç kayıt?** Uygulama katman katman büyüdü; her katman kendi kaydını tuttu ki eski ilerleme bozulmasın. Bedeli: yedek alırken üçü elle birleştirilir (`exportState` sarılması bunun için).
 - **İki sekme:** Her bölüm yazmadan önce öbür sekmenin kaydını birleştirir. Eskiden son yazan kazanıyor, öbür sekmede çözülen görev siliniyordu (18 Aralık 2026 ön testi).
-- **Depo dolarsa:** Görev "Doğru" görünür ama kaydedilemediği ekranda yazılır ve yedek almaya yönlendirir.
+- **Kim yazıyor?** Üçü de `docs/kesit-kayit.js` ile yazar. Bu dosya beş Kesit'te aynıdır; kaynağı ysfdurak.com deposunda `sablonlar/kesit-cekirdek/`. Beş mağazanın aynı kasayı kullanması gibi: kasa bir yerde onarılır, hepsinde düzelir. `tests/kesit-cekirdek.cjs` kopyanın değişmediğini denetler; kopyayı elle düzeltme, kaynağı düzelt.
+- **Depo dolarsa:** Görev "Doğru" görünür ama kaydedilemediği ekranda yazılır. Yer açılınca bir sonraki kayıtta düzelir. Eskiden bir kez yazılamayınca sayfa yenilenene kadar hiçbir şey kaydedilmiyordu.
+- **Yedek hatırlatması:** İlerlemesi olan ve 30 gündür yedek almayan kişiye sayfanın üstünde bir şerit çıkar. Tarayıcıdan kalıcı saklama ilk tıklamadan sonra bir kez istenir.
+
+### 3b. Tekrar nasıl çalışır?
+
+Doğru çözülen her ders sorusu 1, 3, 7, 16 ve 35 gün sonra yeniden gelir (`docs/kesit-tekrar.js`, beş Kesit'te aynı kural). Doğru cevap bir sonraki aralığa geçirir, yanlış cevap ertesi güne döndürür. Yalnız ilk deneme sayılır.
+
+- **Neden yalnız yanlışlar değil?** Bugün doğru çözülen soru üç hafta sonra unutulmuş olabilir. Depo sayımı gibi: yalnız eksik çıkan rafı değil, her rafı aralıklı sayarsın.
+- **Eski ilerleme:** Daha önce çözülmüş sorular günde 10'ar dağıtılır. Yanlış: 250 sorunun aynı gün gelmesi, kişinin hepsini bırakması.
+- **Ders ilerlemesi değişmez:** Tekrarda yanlış yapmak dersin tamamlandı işaretini geri almaz.
 
 ## 4. Teknoloji seçimleri
 
@@ -166,6 +176,8 @@ Veritabanı yok. Üç küçük kayıt var, hepsi ziyaretçinin kendi tarayıcıs
 | `node verify-vaka.cjs` | Depo vakası SciPy değerleriyle aynı |
 | `node tests/sayilar.cjs` | README, bu belge ve İngilizce turdaki sayılar içerikten sayılanla aynı |
 | `node tests/soru-denetimi.cjs` | Şıklar cevabı ele vermiyor |
+| `python3 tests/kayit_test.py` | Önceki sürümün dolu kaydı ve yedeği eksiksiz açılıyor, tekrar kuralı, dolu depodan sonra kaydın düzelmesi, yedek hatırlatması |
+| `node tests/kesit-cekirdek.cjs` | Ortak kayıt ve tekrar dosyaları kaynakla aynı |
 | `python3 tests/tarayici_on_test.py` | İki sekme, dolu depo, binlik ayraç, telefonda taşma, ekranda sürüm kodu yok |
 
 Hepsi 24 Aralık 2026'da yerelde geçti; CI her PR'da yeniden koşar.
@@ -250,6 +262,7 @@ V10 örneklem testi (27 Kasım 2026):
 
 ## 12. Değişiklik günlüğü
 
+- **24 Aralık 2026 (ortak kayıt ve tekrar):** "Tekrar" bölümü geldi (KIS-03). Kayıt kodu beş Kesit'in ortak dosyasına taşındı (KGH-01), yedek hatırlatması ve kalıcı saklama isteği eklendi (KGH-05). **Ders:** kayıt kodunu değiştirmeden önce eski sürümün kendi ekranıyla dolu bir kayıt üretildi ve yeni sürümde alan alan karşılaştırıldı; elle yazılmış örnek kayıt gerçek biçimi kaçırabilir.
 - **24 Aralık 2026 (kalan bulgular):** Temel derslerde görev paneli isteğe bağlı (KIS-02), tema "Otomatik" (KIS-04), telefonda üst çubukta uygulama adı (KGH-03). **Ders:** varsayılan değişince o güne kadar az görülen ekran herkesin ekranı olur. Koyu tema açılınca görev panelinin beyaz zeminde beyaza yakın yazı gösterdiği ortaya çıktı; 18 ekran koyu temada tek tek ölçülüp dört renk düzeltildi.
 - **24 Aralık 2026:** Belge `docs/PROJE.md` oldu ve bugünkü koda göre güncellendi. Ekrandaki "V9" rozetleri kalktı, görev sayısı 363 olarak düzeltildi, `tests/sayilar.cjs` eklendi. Aynı gün: ortak gezinme, dolu depoda uyarı.
 - **22–23 Aralık 2026:** Bütün soruların şıkları yeniden yazıldı, kör çözücü denetimi CI'da.
