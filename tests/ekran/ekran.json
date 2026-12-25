@@ -146,5 +146,6 @@
  ],
  "kayma": {
   "bekle": "#main .current-session"
- }
+ },
+ "zaman": {"_aciklama": "Zaman matrisi: CI sunucusu docs/ klasörünü kök yapıyor; sayfa ölçüm betiğini ../olcum-ders.js (depo kökü) ile çağırır, burada 404 olur (canlıda kök depodur). Yalnız bu okuma dışarıda.", "istek_izin": ["/olcum-ders\\.js$"]}
 }
