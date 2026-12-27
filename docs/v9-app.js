@@ -185,8 +185,8 @@ function practiceRun(gn) {
   `<p class="v9-meta">${s ? `Bu türde ${s.c}/${s.a} doğru.` : 'Bu türdeki ilk denemen.'} ${lessonLink(gn.lesson)}</p></div>`;
 }
 // Eksi yazımları (ortak kural K3 eki): "−1.250" (U+2212), "–250", "250-", "(250)", "(-250)" → "-250"; "10-20", "250-A" değişmez.
-const eksiDuzle = s => { s = String(s).trim(); const m = /^(\()?\s*(?:₺|TL|\$|€)?\s*([-\u2010\u2011\u2212\ufe63\uff0d]|[\u2012\u2013](?=\S))?\s*(?:₺|TL|\$|€)?\s*(%?(?:\d[\d.,]*(?:e[-+]?\d+)?|[.,]\d+)%?)\s*(?:₺|TL|\$|€)?(\s*[-\u2010\u2011\u2212\ufe63\uff0d]|(?<!\s)[\u2012\u2013])?\s*(?:₺|TL|\$|€)?\s*(\))?$/i.exec(s); return !m || !m[1] !== !m[5] || (m[4] && (m[1] || m[2])) || !(m[1] || m[2] || m[4]) ? s : "-" + m[3].replace(/^[.,]/, "0$&"); };
-function parseNum(t) { t = eksiDuzle(t).replace(/\s/g, '').replace('%', ''); if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) t = t.replace(/\./g, ''); t = t.replace(',', '.'); return t === '' ? NaN : Number(t); }
+const eksiDuzle = s => { s = String(s).trim(); const m = /^(\()?\s*(?:₺|TL|\$|€)?\s*%?\s*([-\u2010\u2011\u2212\ufe63\uff0d]|[\u2012\u2013](?=\S))?\s*(?:₺|TL|\$|€)?\s*(%?\s*(?:\d{1,3}(?:\s\d{3})+(?:[.,]\d+)?|\d[\d.,]*(?:e[-+]?\d+)?|[.,]\d+)\s*%?)\s*(?:₺|TL|\$|€)?(\s*[-\u2010\u2011\u2212\ufe63\uff0d]|(?<!\s)[\u2012\u2013])?\s*(?:₺|TL|\$|€)?\s*%?\s*(\))?$/i.exec(s); return !m || !m[1] !== !m[5] || (m[4] && (m[1] || m[2])) || (s.match(/%/g) || []).length > 1 || !(m[1] || m[2] || m[4]) ? s : "-" + m[3].replace(/[\s%]/g, "").replace(/^[.,]/, "0$&"); };
+function parseNum(t) { t = eksiDuzle(t).replace(/\s/g, '').replace('%', ''); if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) t = t.replace(/\./g, ''); t = t.replace(',', '.').replace('−', '-'); return t === '' ? NaN : Number(t); }
 function checkAnswer() {
   if (!current || current.done) return;
   const v = parseNum($('#v9-ans').value), it = current.item, fb = $('#v9-pfeed');

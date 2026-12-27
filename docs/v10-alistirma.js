@@ -24,7 +24,7 @@
   const tolerans = t => sayim(t) ? 0.5 : Math.max(Math.abs(t.cevap) * 0.005, 0.5 * Math.pow(10, -t.d), t.tol || 0); // tol: rastgelelik ya da kütüphane sürümü farkı için ek pay
   const bicim = (v, d) => Number(v).toLocaleString('tr-TR', {minimumFractionDigits: d, maximumFractionDigits: d});
   // Eksi yazımları (ortak kural K3 eki): "−1.250" (U+2212), "–250", "250-", "(250)", "(-250)" → "-250"; "10-20", "250-A" değişmez.
-  const eksiDuzle = s => { s = String(s).trim(); const m = /^(\()?\s*(?:₺|TL|\$|€)?\s*([-\u2010\u2011\u2212\ufe63\uff0d]|[\u2012\u2013](?=\S))?\s*(?:₺|TL|\$|€)?\s*(%?(?:\d[\d.,]*(?:e[-+]?\d+)?|[.,]\d+)%?)\s*(?:₺|TL|\$|€)?(\s*[-\u2010\u2011\u2212\ufe63\uff0d]|(?<!\s)[\u2012\u2013])?\s*(?:₺|TL|\$|€)?\s*(\))?$/i.exec(s); return !m || !m[1] !== !m[5] || (m[4] && (m[1] || m[2])) || !(m[1] || m[2] || m[4]) ? s : "-" + m[3].replace(/^[.,]/, "0$&"); };
+  const eksiDuzle = s => { s = String(s).trim(); const m = /^(\()?\s*(?:₺|TL|\$|€)?\s*%?\s*([-\u2010\u2011\u2212\ufe63\uff0d]|[\u2012\u2013](?=\S))?\s*(?:₺|TL|\$|€)?\s*(%?\s*(?:\d{1,3}(?:\s\d{3})+(?:[.,]\d+)?|\d[\d.,]*(?:e[-+]?\d+)?|[.,]\d+)\s*%?)\s*(?:₺|TL|\$|€)?(\s*[-\u2010\u2011\u2212\ufe63\uff0d]|(?<!\s)[\u2012\u2013])?\s*(?:₺|TL|\$|€)?\s*%?\s*(\))?$/i.exec(s); return !m || !m[1] !== !m[5] || (m[4] && (m[1] || m[2])) || (s.match(/%/g) || []).length > 1 || !(m[1] || m[2] || m[4]) ? s : "-" + m[3].replace(/[\s%]/g, "").replace(/^[.,]/, "0$&"); };
   function sayi(s) {
     s = eksiDuzle(s).replace(/^\+(?=\d)/, "").replace(/\s/g, '').replace(/[%₺]/g, '').replace(/^TL|TL$/i, '');
     if (!s) return NaN;

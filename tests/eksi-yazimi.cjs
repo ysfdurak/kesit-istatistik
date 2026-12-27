@@ -16,6 +16,10 @@ for (const [y, d] of Y.eksi) {
   dene(() => assert.equal(V9(y) + 0, d + 0), 'v9 ' + y);
   dene(() => assert.equal(V10(y) + 0, (tekNokta(y) ? d / 1000 : d) + 0), 'v10 ' + y);
 }
+// Boşluklu binlik ve yüzde (denetim, 27 Aralık 2026): eksi düzeltmesi bunları reddetmeye başlamıştı
+for (const [y, d] of [['−1 250', -1250], ['− 1 250,50', -1250.5], ['−1\u00a0250', -1250], ['−1\u202f250,5', -1250.5], ['−12 345 678', -12345678], ['1 250-', -1250], ['(1 250)', -1250], ['–1 250', -1250], ['- 1 250', -1250], ['1 250', 1250],
+  ['−5 %', -5], ['%−5', -5], ['% −5', -5], ['−%5', -5], ['−% 5', -5], ['−5%', -5], ['−5\u00a0%', -5], ['5- %', -5], ['(5 %)', -5], ['-%12,5', -12.5], ['−1 250 %', -1250], ['5 %', 5]])
+  for (const [ad, f] of [['v9', V9], ['v10', V10]]) dene(() => assert.equal(f(y), d), ad + ' ' + y);
 for (const y of Y.degil) for (const [ad, f] of [['v9', V9], ['v10', V10]]) dene(() => assert.ok(Number.isNaN(f(y))), ad + ' ' + y);
 for (const [ad, f] of [['v9', V9], ['v10', V10]]) {
   const t = I.satirlar.map(s => f(s[2])), top = a => Math.round(a.reduce((x, y) => x + y, 0) * 100) / 100;
