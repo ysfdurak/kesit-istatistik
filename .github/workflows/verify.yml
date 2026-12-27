@@ -59,6 +59,8 @@ jobs:
         run: node verify-v9.cjs
       - name: Validate V10 lesson exercises on Kesit data, notebooks and Excel workbooks
         run: node verify-v10.cjs
+      - name: Eksi yazımları alıştırma cevabında doğru okunur (K3 eki)
+        run: node tests/eksi-yazimi.cjs
       - name: Ortak sözlük (beş Kesit'te aynı düğme ve ileti adları, karar 19 Aralık 2026)
         run: node tests/ortak-sozluk.cjs
       - name: Ortak kayıt ve tekrar parçası kaynakla aynı (ysfdurak.com/sablonlar/kesit-cekirdek)
