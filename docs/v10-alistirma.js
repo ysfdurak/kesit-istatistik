@@ -23,8 +23,10 @@
   const sayim = t => t.d === 0 && Number.isInteger(t.cevap) && !t.tol && !/gereken\s+(örneklem|n\b)|örneklem büyüklüğü/i.test(String(t.soru || ''));
   const tolerans = t => sayim(t) ? 0.5 : Math.max(Math.abs(t.cevap) * 0.005, 0.5 * Math.pow(10, -t.d), t.tol || 0); // tol: rastgelelik ya da kütüphane sürümü farkı için ek pay
   const bicim = (v, d) => Number(v).toLocaleString('tr-TR', {minimumFractionDigits: d, maximumFractionDigits: d});
+  // Eksi yazımları (ortak kural K3 eki): "−1.250" (U+2212), "–250", "250-", "(250)", "(-250)" → "-250"; "10-20", "250-A" değişmez.
+  const eksiDuzle = s => { s = String(s).trim(); const m = /^(\()?\s*(?:₺|TL|\$|€)?\s*%?\s*([-\u2010\u2011\u2212\ufe63\uff0d]|[\u2012\u2013](?=\S))?\s*(?:₺|TL|\$|€)?\s*(%?\s*(?:\d{1,3}(?:\s\d{3})+(?:[.,]\d+)?|\d[\d.,]*(?:e[-+]?\d+)?|[.,]\d+)\s*%?)\s*(?:₺|TL|\$|€)?(\s*[-\u2010\u2011\u2212\ufe63\uff0d]|(?<!\s)[\u2012\u2013])?\s*(?:₺|TL|\$|€)?\s*%?\s*(\))?$/i.exec(s); return !m || !m[1] !== !m[5] || (m[4] && (m[1] || m[2])) || (s.match(/%/g) || []).length > 1 || !(m[1] || m[2] || m[4]) ? s : "-" + m[3].replace(/[\s%]/g, "").replace(/^[.,]/, "0$&"); };
   function sayi(s) {
-    s = String(s).trim().replace(/\s/g, '').replace(/[%₺]/g, '').replace(/^TL|TL$/i, '');
+    s = eksiDuzle(s).replace(/^\+(?=\d)/, "").replace(/\s/g, '').replace(/[%₺]/g, '').replace(/^TL|TL$/i, '');
     if (!s) return NaN;
     if (/^-?\d{1,3}(\.\d{3})+,\d+$/.test(s) || /^-?\d{1,3}(\.\d{3}){2,}$/.test(s)) s = s.replace(/\./g, '').replace(',', '.');   // 1.234,5 · 1.234.567 (tek nokta ondalıktır: 0.123)
     else if (/^-?\d+,\d+$/.test(s)) s = s.replace(',', '.');                                    // 0,123
@@ -91,7 +93,7 @@ ${t.ipucu ? `<button class="btn" data-v10="ipucu" data-id="${t.id}">İpucu</butt
     const geri = document.querySelector(`[data-v10-geri="${t.id}"]`), li = b.closest('.v10-gorev');
     if (b.dataset.v10 === 'ipucu') { geri.innerHTML = `<div class="feedback"><b>İpucu:</b> <code>${esc(t.ipucu)}</code></div>`; return; }
     if (b.dataset.v10 === 'coz') { geri.innerHTML = `<div class="feedback">Beklenen sonuç: <b>${bicim(t.cevap, t.d)}</b> (kabul aralığı ±${bicim(tolerans(t), Math.max(t.d, 2) + 1)})</div>` + kodHTML(t); return; }
-    const ham = li.querySelector('input').value, v = sayi(ham);
+    const ham = eksiDuzle(li.querySelector('input').value), v = sayi(ham);
     if (!isFinite(v)) { geri.innerHTML = '<div class="feedback bad">Bir sayı yaz: ondalık için virgül ya da nokta kullanabilirsin (0,123 veya 0.123).</div>'; return; }
     /* Tur 2 (19 Aralık 2026): "1.228" Türkçede binlik de okunur; cevabı 1000'den büyük 38 görevde binlikle yazan doğru cevap reddediliyordu.
        Yalnız bu iki anlamlı yazımda binlik okuması cevaba uyuyorsa kabul edilir ve nasıl okunduğu söylenir. */
