@@ -49,6 +49,8 @@ jobs:
         run: node verify.cjs
       - name: Validate exercise calculations
         run: node verify-engine.cjs
+      - name: NIST onaylı veri kümeleri (StRD)
+        run: node tests/nist-strd.cjs
       - name: Validate warehouse case (vaka/depo)
         run: node verify-vaka.cjs
       - name: Validate learning graphics and interactive references
