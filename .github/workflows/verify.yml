@@ -82,6 +82,7 @@ jobs:
           if [ -n "$(git ls-files --others --exclude-standard -- ders)" ]; then echo '::error::ders/ altında commit edilmemiş üretilmiş sayfa var'; git ls-files --others --exclude-standard -- ders; exit 1; fi
   tarayici-on-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - run: pip install playwright==1.* && python3 -m playwright install chromium
@@ -90,7 +91,7 @@ jobs:
   ekran:
     # Ortak ekran testi (ysfdurak.com/sablonlar/ekran-testleri), karar 19 Aralık 2026
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - run: pip install playwright==1.* && python3 -m playwright install chromium
