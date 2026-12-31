@@ -194,9 +194,11 @@ function parseNum(t, beklenen) {
   if (/^-?[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(t)) t = t.replace(/\./g, '');
   t = t.replace(',', '.'); return t === '' ? NaN : Number(t);
 }
+// Cevabı adet olan soruda ondalık beklenmez: "126.000" 126 değil 126 bindir (yakın okunuş 1000 kat yanlış cevabı doğru sayıyordu).
+const cevapOku = (t, it) => parseNum(t, it.dec === 0 ? undefined : it.answer);
 function checkAnswer() {
   if (!current || current.done) return;
-  const it = current.item, v = parseNum($('#v9-ans').value, it.answer), fb = $('#v9-pfeed');
+  const it = current.item, v = cevapOku($('#v9-ans').value, it), fb = $('#v9-pfeed');
   if (!Number.isFinite(v)) { fb.innerHTML = '<div class="feedback bad">Sayı olarak okunamadı. Ör. 12,5 yaz.</div>'; return; }
   const tol = it.tol ?? Math.max(Math.abs(it.answer) * .005, it.dec >= 3 ? .0015 : it.dec === 0 ? .5 : .011);
   const ok = Math.abs(v - it.answer) <= tol;
@@ -341,6 +343,6 @@ g.KesitV9 = {
   pages, labels, mount, GEN, cases: X.cases,
   exportState: () => JSON.parse(JSON.stringify(store)),
   importState(s) { if (!validStore(s)) return false; store.practice = {...s.practice, ...store.practice}; Object.entries(s.practice).forEach(([k, v]) => { const o = store.practice[k]; if (!o || v.a > o.a) store.practice[k] = v; }); store.cases = {...s.cases, ...store.cases}; store.interview = {...s.interview, ...store.interview}; store.placement = store.placement || s.placement || null; return save(); },
-  _test: {parseNum, chart, lessonBridge}
+  _test: {parseNum, cevapOku, chart, lessonBridge}
 };
 })(window);
