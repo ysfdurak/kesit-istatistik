@@ -54,6 +54,10 @@ const E = ctx.AnalysisEngine;
 assert.ok(Math.abs(E.normalCDF(1.96) - 0.975) < 1e-3, 'Normal CDF');
 const p = V._test.parseNum;
 assert.equal(p('12,5'), 12.5); assert.equal(p('1.234,5'), 1234.5); assert.equal(p('%7,2'), 7.2); assert.equal(p('−3,1'), -3.1); assert.ok(Number.isNaN(p('')));
+// Ekran "virgül veya nokta kullanabilirsin" der: her üreticinin doğru cevabı noktayla, virgülle ve Türkçe binlikle yazılınca da doğru sayılır (1 Ocak 2027: "0.544" 544 okunuyordu)
+assert.equal(p('0.544'), .544); assert.equal(p('-0.125'), -.125); assert.equal(p('1.250'), 1250); assert.equal(p('1.250', 1250), 1250); assert.equal(p('1.250', 1.25), 1.25); assert.equal(p('1.250.000'), 1250000); assert.equal(p('2.000', 1900), 2000);
+for (const g of V.GEN) for (let i = 0; i < 100; i++) { const it = g.make(), dogru = it.answer.toFixed(it.dec), tol = it.tol ?? Math.max(Math.abs(it.answer) * .005, it.dec >= 3 ? .0015 : it.dec === 0 ? .5 : .011);
+  for (const yazi of [dogru, dogru.replace('.', ','), it.answer.toLocaleString('tr-TR', {minimumFractionDigits: it.dec, maximumFractionDigits: it.dec})]) assert.ok(Math.abs(p(yazi, it.answer) - it.answer) <= tol + 1e-9, `${g.id}: doğru cevap "${yazi}" ${p(yazi, it.answer)} okunuyor (${it.answer})`); }
 
 // 3) İçerik bağlantıları
 assert.ok(K.MISTAKES.length >= 30 && K.MISTAKES.every(m => m.lessons.every(id => ids.has(id))), 'Sık hata dersleri');

@@ -186,10 +186,17 @@ function practiceRun(gn) {
 }
 // Eksi yazımları (ortak kural K3 eki): "−1.250" (U+2212), "–250", "250-", "(250)", "(-250)" → "-250"; "10-20", "250-A" değişmez.
 const eksiDuzle = s => { s = String(s).trim(); const m = /^(\()?\s*(?:₺|TL|\$|€)?\s*%?\s*([-\u2010\u2011\u2212\ufe63\uff0d]|[\u2012\u2013](?=\S))?\s*(?:₺|TL|\$|€)?\s*(%?\s*(?:\d{1,3}(?:\s\d{3})+(?:[.,]\d+)?|\d[\d.,]*(?:e[-+]?\d+)?|[.,]\d+)\s*%?)\s*(?:₺|TL|\$|€)?(\s*[-\u2010\u2011\u2212\ufe63\uff0d]|(?<!\s)[\u2012\u2013])?\s*(?:₺|TL|\$|€)?\s*%?\s*(\))?$/i.exec(s); return !m || !m[1] !== !m[5] || (m[4] && (m[1] || m[2])) || (s.match(/%/g) || []).length > 1 || !(m[1] || m[2] || m[4]) ? s : "-" + m[3].replace(/[\s%]/g, "").replace(/^[.,]/, "0$&"); };
-function parseNum(t) { t = eksiDuzle(t).replace(/\s/g, '').replace('%', ''); if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) t = t.replace(/\./g, ''); t = t.replace(',', '.').replace('−', '-'); return t === '' ? NaN : Number(t); }
+// Ekran "virgül veya nokta kullanabilirsin" der: sıfırla başlayan "0.544" ondalıktır (544 okunup doğru cevap yanlış sayılıyordu, 1 Ocak 2027).
+// "1.250" iki türlü okunur (1250 ya da 1,25): beklenen verilirse ona yakın olan alınır, verilmezse binliktir.
+function parseNum(t, beklenen) {
+  t = eksiDuzle(t).replace(/\s/g, '').replace('%', '').replace('−', '-');
+  if (/^-?[1-9]\d{0,2}\.\d{3}$/.test(t) && Number.isFinite(beklenen)) { const binlik = Number(t.replace('.', '')), ondalik = Number(t); return Math.abs(ondalik - beklenen) < Math.abs(binlik - beklenen) ? ondalik : binlik; }
+  if (/^-?[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(t)) t = t.replace(/\./g, '');
+  t = t.replace(',', '.'); return t === '' ? NaN : Number(t);
+}
 function checkAnswer() {
   if (!current || current.done) return;
-  const v = parseNum($('#v9-ans').value), it = current.item, fb = $('#v9-pfeed');
+  const it = current.item, v = parseNum($('#v9-ans').value, it.answer), fb = $('#v9-pfeed');
   if (!Number.isFinite(v)) { fb.innerHTML = '<div class="feedback bad">Sayı olarak okunamadı. Ör. 12,5 yaz.</div>'; return; }
   const tol = it.tol ?? Math.max(Math.abs(it.answer) * .005, it.dec >= 3 ? .0015 : it.dec === 0 ? .5 : .011);
   const ok = Math.abs(v - it.answer) <= tol;
