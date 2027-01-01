@@ -3,10 +3,11 @@
 //   node tools/ders-sayfalari.mjs
 // Üretilenler: ders/<slug>/index.html (120 ders), ders/index.html (modül listesi), ders/statik.css (kopya değil, aşağıdaki
 // küçük stil), sitemap.xml (ana sayfa + ders listesi + dersler).
-import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
+import { copyFileSync, readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import './ders-listesi.js'; // listenin girişi (konu arama, üç kısa giriş): ysfdurak.com/sablonlar/ders-listesi
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = 'https://kesit.ysfdurak.com/istatistik/';
@@ -123,7 +124,8 @@ lessons.forEach((l, i) => {
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, 'index.html'), lessonPage(l, i));
 });
-writeFileSync(join(out, 'index.html'), indexPage());
+writeFileSync(join(out, 'index.html'), globalThis.DERS_LISTESI.uygula(indexPage(), 'kesit-istatistik'));
+copyFileSync(join(ROOT, 'tools/ders-listesi.js'), join(out, 'ders-listesi.js'));
 
 const urls = [BASE, `${BASE}ders/`, ...lessons.map((l) => `${BASE}ders/${l._slug}/`), `${BASE}vaka/depo/`];
 writeFileSync(
