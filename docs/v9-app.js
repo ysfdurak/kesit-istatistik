@@ -32,11 +32,14 @@ let iz = izAl(store);
 function damgala() { const y = izAl(store), z = store.z = {...zaman(store)}; Object.keys(y).forEach(k => { if (y[k] !== iz[k]) z[k] = Math.max(Date.now(), (+z[k] || 0) + 1); }); iz = y; }
 function save() { if (storeError === 'format') return false; damgala(); return KY.yaz(() => JSON.stringify(store)).tamam; }
 /* İki sekme: öbür sekmenin kaydı birleştirilir (importState ile aynı kural, ama yazmadan; çakışanda daha yeni yazılan kazanır). Ön test 18 Aralık 2026. */
+const yeniNot = s => {
+  damgala(); const a = zaman(store), b = zaman(s), z = {...a}, kat = (on, o, m) => { const r = {...o, ...m}; Object.keys(o).forEach(k => { const d = on + k; if ((+b[d] || 0) > (+a[d] || 0)) { r[k] = o[k]; z[d] = +b[d]; } }); return r; };
+  return {cases: kat('c:', s.cases, store.cases), interview: kat('i:', s.interview, store.interview), z};
+};
 KY.dinle(s => {
   if (storeError || !validStore(s)) return;
   const pr = {...s.practice, ...store.practice}; Object.entries(s.practice).forEach(([k, v]) => { const o = store.practice[k]; if (!o || v.a > o.a) pr[k] = v; });
-  damgala(); const a = zaman(store), b = zaman(s), z = {...a}, kat = (on, o, m) => { const r = {...o, ...m}; Object.keys(o).forEach(k => { const d = on + k; if ((+b[d] || 0) > (+a[d] || 0)) { r[k] = o[k]; z[d] = +b[d]; } }); return r; };
-  store = {...store, practice: pr, cases: kat('c:', s.cases, store.cases), interview: kat('i:', s.interview, store.interview), placement: store.placement || s.placement || null, z}; iz = izAl(store);
+  store = {...store, practice: pr, ...yeniNot(s), placement: store.placement || s.placement || null}; iz = izAl(store);
 });
 function toast(t, sure) { const el = $('#toast'); if (!el) return; el.textContent = t; el.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => { el.style.display = 'none'; }, sure || 3000); }
 function copyText(t) {
@@ -348,7 +351,7 @@ document.addEventListener('change', e => {
 g.KesitV9 = {
   pages, labels, mount, GEN, cases: X.cases,
   exportState: () => JSON.parse(JSON.stringify(store)),
-  importState(s) { if (!validStore(s)) return false; store.practice = {...s.practice, ...store.practice}; Object.entries(s.practice).forEach(([k, v]) => { const o = store.practice[k]; if (!o || v.a > o.a) store.practice[k] = v; }); store.cases = {...s.cases, ...store.cases}; store.interview = {...s.interview, ...store.interview}; store.placement = store.placement || s.placement || null; return save(); },
+  importState(s) { if (!validStore(s)) return false; store.practice = {...s.practice, ...store.practice}; Object.entries(s.practice).forEach(([k, v]) => { const o = store.practice[k]; if (!o || v.a > o.a) store.practice[k] = v; }); Object.assign(store, yeniNot(s)); store.placement = store.placement || s.placement || null; iz = izAl(store); return save(); },
   _test: {parseNum, cevapOku, chart, lessonBridge}
 };
 })(window);
