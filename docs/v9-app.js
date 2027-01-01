@@ -25,12 +25,18 @@ function validStore(s) {
 try { const raw = localStorage.getItem(KEY); if (raw) { const s = JSON.parse(raw); if (validStore(s)) store = {...store, ...s}; else storeError = 'format'; } } catch (e) { storeError = 'okuma'; }
 /* Kaydetme beş Kesit'te ortak: kesit-kayit.js */
 const KY = g.KESIT_KAYIT.kur({uygulama: 'istatistik', anahtar: KEY, uyar: m => toast(m, 9000)});
-function save() { return storeError === 'format' ? false : KY.yaz(() => JSON.stringify(store)).tamam; }
-/* İki sekme: öbür sekmenin kaydı birleştirilir (importState ile aynı kural, ama yazmadan). Ön test 18 Aralık 2026. */
+/* Değişme zamanı (1 Ocak 2027): vaka notu, bitirme ve mülakat işareti ne zaman değişti (store.z). İki sekmede yenisi kazanır; zamansız eski kayıt okunur. */
+const izAl = s => Object.fromEntries([...Object.entries(s.cases).map(([k, v]) => ['c:' + k, v]), ...Object.entries(s.interview).map(([k, v]) => ['i:' + k, v])]);
+const zaman = s => s.z && typeof s.z === 'object' && !Array.isArray(s.z) ? s.z : {};
+let iz = izAl(store);
+function damgala() { const y = izAl(store), z = store.z = {...zaman(store)}; Object.keys(y).forEach(k => { if (y[k] !== iz[k]) z[k] = Math.max(Date.now(), (+z[k] || 0) + 1); }); iz = y; }
+function save() { if (storeError === 'format') return false; damgala(); return KY.yaz(() => JSON.stringify(store)).tamam; }
+/* İki sekme: öbür sekmenin kaydı birleştirilir (importState ile aynı kural, ama yazmadan; çakışanda daha yeni yazılan kazanır). Ön test 18 Aralık 2026. */
 KY.dinle(s => {
   if (storeError || !validStore(s)) return;
   const pr = {...s.practice, ...store.practice}; Object.entries(s.practice).forEach(([k, v]) => { const o = store.practice[k]; if (!o || v.a > o.a) pr[k] = v; });
-  store = {...store, practice: pr, cases: {...s.cases, ...store.cases}, interview: {...s.interview, ...store.interview}, placement: store.placement || s.placement || null};
+  damgala(); const a = zaman(store), b = zaman(s), z = {...a}, kat = (on, o, m) => { const r = {...o, ...m}; Object.keys(o).forEach(k => { const d = on + k; if ((+b[d] || 0) > (+a[d] || 0)) { r[k] = o[k]; z[d] = +b[d]; } }); return r; };
+  store = {...store, practice: pr, cases: kat('c:', s.cases, store.cases), interview: kat('i:', s.interview, store.interview), placement: store.placement || s.placement || null, z}; iz = izAl(store);
 });
 function toast(t, sure) { const el = $('#toast'); if (!el) return; el.textContent = t; el.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => { el.style.display = 'none'; }, sure || 3000); }
 function copyText(t) {
