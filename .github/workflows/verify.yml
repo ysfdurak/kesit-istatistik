@@ -12,10 +12,12 @@ on:
       - '.github/workflows/verify.yml'
       - 'tests/**'
       - 'README.md'
+      - 'sayilar.json'
   pull_request:
     paths:
       - 'tests/**'
       - 'README.md'
+      - 'sayilar.json'
       - 'docs/**'
       - 'ders/**'
       - 'tools/**'
@@ -69,6 +71,8 @@ jobs:
         run: node tests/kesit-cekirdek.cjs
       - name: Belgedeki sayılar içerikle aynı
         run: node tests/sayilar.cjs
+      - name: Sitede yazan sayılar içerikle aynı
+        run: node tools/sayilar.cjs --kontrol # sitede yazan sayılar (sayilar.json) içerikten; gerideyse node tools/sayilar.cjs (2 Ocak 2027)
       - name: Şıklar cevabı ele vermesin (konuyu bilmeyen çözücü)
         run: node tests/soru-denetimi.cjs
       - name: Check generated lesson pages are up to date
